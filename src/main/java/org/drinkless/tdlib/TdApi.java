@@ -13,7 +13,7 @@ import java.lang.annotation.RetentionPolicy;
  * It has no inner classes, functions, or public members.
  */
 public class TdApi {
-    private static final String GIT_COMMIT_HASH = "1b9efe84d6e9a2e2f6eadeeea32b0726d2b8c25d";
+    private static final String GIT_COMMIT_HASH = "fb93d53452290a7d3baa471e0e527e2a81e3411d";
 
     private TdApi() {
     }
@@ -23260,12 +23260,12 @@ public class TdApi {
     }
 
     /**
-     * Show the date or time in a long way (March 17, 2022 or 22:45:00.)
+     * Show the date or time in a long way (March 17, 2022 or 22:45:00).
      */
     public static class DateTimePartPrecisionLong extends DateTimePartPrecision {
 
         /**
-         * Show the date or time in a long way (March 17, 2022 or 22:45:00.)
+         * Show the date or time in a long way (March 17, 2022 or 22:45:00).
          */
         public DateTimePartPrecisionLong() {
         }
