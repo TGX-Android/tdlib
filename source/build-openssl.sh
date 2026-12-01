@@ -4,8 +4,13 @@ set -e
 OPENSSL_SOURCE_DIR=${1:-openssl}
 OPENSSL_INSTALL_DIR=${2:-build/openssl}
 TGX_FLAVORS=${3:-"latest qrs nop marshmallow lollipop legacy"}
+# Builds of tests (vkryl/tgx-tests) may name their ABIs and add options of the compiler and the linker
+TGX_OPENSSL_ABIS=${TGX_OPENSSL_ABIS:-}
+TGX_OPENSSL_FLAGS=${TGX_OPENSSL_FLAGS:-}
+TGX_OPENSSL_LDFLAGS=${TGX_OPENSSL_LDFLAGS:-}
+PROFILES_DIR="$(cd "$(dirname "$0")" >/dev/null; pwd -P)/profiles"
 
-source "$(pwd)/setup.sh" || exit 1
+source "$(pwd)/setup.sh" --full || exit 1
 
 if [ ! -d "$ANDROID_SDK_ROOT" ] ; then
   echo "Error: directory \"$ANDROID_SDK_ROOT\" doesn't exist. Run ./fetch-sdk.sh first, or provide a valid path to Android SDK."
@@ -41,6 +46,9 @@ for TGX_FLAVOR in $TGX_FLAVORS; do
   else
     ANDROID_NDK_VERSION="$ANDROID_NDK_VERSION_LEGACY"
     ABIS="armeabi-v7a x86"
+  fi
+  if [ -n "$TGX_OPENSSL_ABIS" ]; then
+    ABIS="$TGX_OPENSSL_ABIS"
   fi
 
   case "${TGX_FLAVOR}" in
@@ -123,15 +131,38 @@ for TGX_FLAVOR in $TGX_FLAVORS; do
         no-filenames"
 
     HARDENING_FLAGS="-fstack-protector-strong -D_FORTIFY_SOURCE=2"
+    # PAC and BTI only in flavors whose range reaches Android 12, where they run
+    if [ "$ANDROID_API_LEVEL" -ge 29 ]; then
+      BRANCH_PROTECTION_FLAGS="-mbranch-protection=standard"
+    else
+      BRANCH_PROTECTION_FLAGS=""
+    fi
+
+    # Arm is built by a profile of the app's starts, chats, downloads, uploads and pushes, which tests of
+    # vkryl/tgx-tests make, with full LTO inside each library: its C gains, e.g. EVP of each block of
+    # AES-IGE, whose provider's calls the profile and LTO inline; its assembly doesn't change. Clang of
+    # the legacy NDK can't read the profiles
+    PROFILE_FLAGS=""
+    PROFILE_LDFLAGS=""
+    if [[ $ABI == arm* ]] && [ "$TGX_FLAVOR" != "legacy" ] && [ -f "$PROFILES_DIR/openssl-$ABI.profdata.gz" ]; then
+      PROFILE="$(dirname "$OPENSSL_INSTALL_DIR")/profiles/openssl-$ABI.profdata"
+      mkdir -p "$(dirname "$PROFILE")"
+      gunzip -c "$PROFILES_DIR/openssl-$ABI.profdata.gz" > "$PROFILE" || exit 1
+      # Names of static functions in the profile have no folder of the build
+      PROFILE_FLAGS="-flto=full -fprofile-use=$PROFILE -mllvm -static-func-full-module-prefix=false -mllvm -disable-preinline"
+      PROFILE_LDFLAGS="-flto=full"
+    fi
+    FLAGS="${HARDENING_FLAGS} ${PROFILE_FLAGS} ${TGX_OPENSSL_FLAGS}"
+    LINK_FLAGS="$EXTRA_LDFLAGS $PROFILE_LDFLAGS $TGX_OPENSSL_LDFLAGS"
 
     if [[ $ABI == "x86" ]] ; then
-      LDFLAGS="$EXTRA_LDFLAGS" ./Configure android-x86 shared ${PARAMS} ${HARDENING_FLAGS} -U__ANDROID_API__ -D__ANDROID_API__=$ANDROID_API_LEVEL || exit 1
+      LDFLAGS="$LINK_FLAGS" ./Configure android-x86 shared ${PARAMS} ${FLAGS} -U__ANDROID_API__ -D__ANDROID_API__=$ANDROID_API_LEVEL || exit 1
     elif [[ $ABI == "x86_64" ]] ; then
-      LDFLAGS="-Wl,-z,max-page-size=16384 $EXTRA_LDFLAGS" ./Configure android-x86_64 shared ${PARAMS} ${HARDENING_FLAGS} -U__ANDROID_API__ -D__ANDROID_API__=$ANDROID_API_LEVEL || exit 1
+      LDFLAGS="-Wl,-z,max-page-size=16384 $LINK_FLAGS" ./Configure android-x86_64 shared ${PARAMS} ${FLAGS} -U__ANDROID_API__ -D__ANDROID_API__=$ANDROID_API_LEVEL || exit 1
     elif [[ $ABI == "armeabi-v7a" ]] ; then
-      LDFLAGS="$EXTRA_LDFLAGS" ./Configure android-arm shared ${PARAMS} ${HARDENING_FLAGS} -U__ANDROID_API__ -D__ANDROID_API__=$ANDROID_API_LEVEL -D__ARM_MAX_ARCH__=8 || exit 1
+      LDFLAGS="$LINK_FLAGS" ./Configure android-arm shared ${PARAMS} ${FLAGS} -U__ANDROID_API__ -D__ANDROID_API__=$ANDROID_API_LEVEL -D__ARM_MAX_ARCH__=8 || exit 1
     elif [[ $ABI == "arm64-v8a" ]] ; then
-      LDFLAGS="-Wl,-z,max-page-size=16384 $EXTRA_LDFLAGS" ./Configure android-arm64 shared ${PARAMS} ${HARDENING_FLAGS} -mbranch-protection=standard -U__ANDROID_API__ -D__ANDROID_API__=$ANDROID_API_LEVEL || exit 1
+      LDFLAGS="-Wl,-z,max-page-size=16384 $LINK_FLAGS" ./Configure android-arm64 shared ${PARAMS} ${FLAGS} ${BRANCH_PROTECTION_FLAGS} -U__ANDROID_API__ -D__ANDROID_API__=$ANDROID_API_LEVEL || exit 1
     fi
 
     sed -i.bak \
