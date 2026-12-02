@@ -13,7 +13,7 @@ import java.lang.annotation.RetentionPolicy;
  * It has no inner classes, functions, or public members.
  */
 public class TdApi {
-    private static final String GIT_COMMIT_HASH = "b29c8c09a51ca05c7e74b075be5a275c597a0e32";
+    private static final String GIT_COMMIT_HASH = "d18edaa2992e9caf2968d44b5fb8bec52ebd1e66";
 
     private TdApi() {
     }
@@ -21531,9 +21531,9 @@ public class TdApi {
      */
     public static class CommunityFullInfo extends Object {
         /**
-         * Photo of the community.
+         * Photo of the community; may be null.
          */
-        public ChatPhoto photo;
+        @Nullable public ChatPhoto photo;
         /**
          * Chats belonging to the community.
          */
@@ -21564,7 +21564,7 @@ public class TdApi {
         /**
          * Contains full information about a community.
          *
-         * @param photo Photo of the community.
+         * @param photo Photo of the community; may be null.
          * @param chats Chats belonging to the community.
          * @param administratorCount Number of privileged users in the community; 0 if the current user isn't an administrator of the community.
          * @param bannedCount Number of users banned from the community; 0 if the current user isn't an administrator of the community.
@@ -47082,9 +47082,9 @@ public class TdApi {
      */
     public static class LinkPreviewTypeApp extends LinkPreviewType {
         /**
-         * Photo for the app.
+         * Photo for the app; may be null.
          */
-        public Photo photo;
+        @Nullable public Photo photo;
 
         /**
          * The link is a link to an app in the App Store or on Google Play.
@@ -47095,7 +47095,7 @@ public class TdApi {
         /**
          * The link is a link to an app in the App Store or on Google Play.
          *
-         * @param photo Photo for the app.
+         * @param photo Photo for the app; may be null.
          */
         public LinkPreviewTypeApp(Photo photo) {
             this.photo = photo;
@@ -81606,9 +81606,9 @@ public class TdApi {
          */
         public String title;
         /**
-         * Subscription invoice photo.
+         * Subscription invoice photo; may be null.
          */
-        public Photo photo;
+        @Nullable public Photo photo;
         /**
          * The link to the subscription invoice.
          */
@@ -81625,7 +81625,7 @@ public class TdApi {
          *
          * @param isCanceledByBot True, if the subscription was canceled by the bot and can't be extended.
          * @param title Subscription invoice title.
-         * @param photo Subscription invoice photo.
+         * @param photo Subscription invoice photo; may be null.
          * @param invoiceLink The link to the subscription invoice.
          */
         public StarSubscriptionTypeBot(boolean isCanceledByBot, String title, Photo photo, String invoiceLink) {
