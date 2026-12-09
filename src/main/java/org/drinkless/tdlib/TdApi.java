@@ -13,7 +13,7 @@ import java.lang.annotation.RetentionPolicy;
  * It has no inner classes, functions, or public members.
  */
 public class TdApi {
-    private static final String GIT_COMMIT_HASH = "d18edaa2992e9caf2968d44b5fb8bec52ebd1e66";
+    private static final String GIT_COMMIT_HASH = "13dc0eb1222c037858df722cb0141ec436bb23b2";
 
     private TdApi() {
     }
@@ -166,6 +166,7 @@ public class TdApi {
             ClearSearchedForTags.CONSTRUCTOR,
             ClickAnimatedEmojiMessage.CONSTRUCTOR,
             ClickChatSponsoredMessage.CONSTRUCTOR,
+            ClickNewsfeedSponsoredMessage.CONSTRUCTOR,
             ClickPremiumSubscriptionButton.CONSTRUCTOR,
             ClickVideoMessageAdvertisement.CONSTRUCTOR,
             Close.CONSTRUCTOR,
@@ -282,6 +283,8 @@ public class TdApi {
             DownloadFile.CONSTRUCTOR,
             DropGiftOriginalDetails.CONSTRUCTOR,
             EditBotMediaPreview.CONSTRUCTOR,
+            EditBotProfileWidgetChatData.CONSTRUCTOR,
+            EditBotProfileWidgetData.CONSTRUCTOR,
             EditBusinessChatLink.CONSTRUCTOR,
             EditBusinessMessageCaption.CONSTRUCTOR,
             EditBusinessMessageChecklist.CONSTRUCTOR,
@@ -362,6 +365,8 @@ public class TdApi {
             GetBotMediaPreviewInfo.CONSTRUCTOR,
             GetBotMediaPreviews.CONSTRUCTOR,
             GetBotName.CONSTRUCTOR,
+            GetBotProfileWidgetPublicData.CONSTRUCTOR,
+            GetBotProfileWidgetQueryAnswer.CONSTRUCTOR,
             GetBotSimilarBotCount.CONSTRUCTOR,
             GetBotSimilarBots.CONSTRUCTOR,
             GetBusinessAccountStarAmount.CONSTRUCTOR,
@@ -370,6 +375,7 @@ public class TdApi {
             GetBusinessConnectedBot.CONSTRUCTOR,
             GetBusinessConnection.CONSTRUCTOR,
             GetBusinessFeatures.CONSTRUCTOR,
+            GetCallPacketRecoveryModel.CONSTRUCTOR,
             GetCallbackQueryAnswer.CONSTRUCTOR,
             GetCallbackQueryMessage.CONSTRUCTOR,
             GetChat.CONSTRUCTOR,
@@ -426,6 +432,8 @@ public class TdApi {
             GetCollectibleItemInfo.CONSTRUCTOR,
             GetCommands.CONSTRUCTOR,
             GetCommunityAddChatRequests.CONSTRUCTOR,
+            GetCommunityAdministrators.CONSTRUCTOR,
+            GetCommunityBannedMembers.CONSTRUCTOR,
             GetCommunityFullInfo.CONSTRUCTOR,
             GetCommunityMemberChats.CONSTRUCTOR,
             GetConnectedAffiliateProgram.CONSTRUCTOR,
@@ -551,6 +559,9 @@ public class TdApi {
             GetMessages.CONSTRUCTOR,
             GetNetworkStatistics.CONSTRUCTOR,
             GetNewChatPrivacySettings.CONSTRUCTOR,
+            GetNewsfeed.CONSTRUCTOR,
+            GetNewsfeedInterestCategories.CONSTRUCTOR,
+            GetNewsfeedSponsoredMessages.CONSTRUCTOR,
             GetOauthLinkInfo.CONSTRUCTOR,
             GetOnRampPaymentAvailability.CONSTRUCTOR,
             GetOnRampPaymentLimits.CONSTRUCTOR,
@@ -599,6 +610,7 @@ public class TdApi {
             GetRecentlyVisitedTMeUrls.CONSTRUCTOR,
             GetRecommendedChatFolders.CONSTRUCTOR,
             GetRecommendedChats.CONSTRUCTOR,
+            GetRecommendedNewsfeed.CONSTRUCTOR,
             GetRecoveryEmailAddress.CONSTRUCTOR,
             GetRemoteFile.CONSTRUCTOR,
             GetRepliedMessage.CONSTRUCTOR,
@@ -668,9 +680,12 @@ public class TdApi {
             GetTonWalletNfts.CONSTRUCTOR,
             GetTonWalletOwnershipProofChallenge.CONSTRUCTOR,
             GetTonWalletSecretPhrase.CONSTRUCTOR,
+            GetTonWalletStakeTransaction.CONSTRUCTOR,
+            GetTonWalletStakingInfo.CONSTRUCTOR,
             GetTonWalletTransaction.CONSTRUCTOR,
             GetTonWalletTransactionByMsgHash.CONSTRUCTOR,
             GetTonWalletTransactions.CONSTRUCTOR,
+            GetTonWalletUnstakeTransaction.CONSTRUCTOR,
             GetTopChats.CONSTRUCTOR,
             GetTrendingStickerSets.CONSTRUCTOR,
             GetUpgradedGift.CONSTRUCTOR,
@@ -729,6 +744,7 @@ public class TdApi {
             LoadTonWalletGaslessTransfersInfo.CONSTRUCTOR,
             LoadTonWalletState.CONSTRUCTOR,
             LogOut.CONSTRUCTOR,
+            MarkChatAsNotSpam.CONSTRUCTOR,
             MarkChecklistTasksAsDone.CONSTRUCTOR,
             MintGift.CONSTRUCTOR,
             OpenBotSimilarBot.CONSTRUCTOR,
@@ -767,6 +783,7 @@ public class TdApi {
             ReadBusinessMessage.CONSTRUCTOR,
             ReadChatList.CONSTRUCTOR,
             ReadFilePart.CONSTRUCTOR,
+            ReadNewsfeed.CONSTRUCTOR,
             ReaddQuickReplyShortcutMessages.CONSTRUCTOR,
             RecognizeSpeech.CONSTRUCTOR,
             RecognizeSpeechInFile.CONSTRUCTOR,
@@ -827,6 +844,7 @@ public class TdApi {
             ReportChatPhoto.CONSTRUCTOR,
             ReportChatSponsoredMessage.CONSTRUCTOR,
             ReportMessageReactions.CONSTRUCTOR,
+            ReportNewsfeedSponsoredMessage.CONSTRUCTOR,
             ReportPhoneNumberCodeMissing.CONSTRUCTOR,
             ReportSponsoredChat.CONSTRUCTOR,
             ReportStory.CONSTRUCTOR,
@@ -880,6 +898,7 @@ public class TdApi {
             SearchPublicStoriesByVenue.CONSTRUCTOR,
             SearchQuote.CONSTRUCTOR,
             SearchRecentlyFoundChats.CONSTRUCTOR,
+            SearchRecommendedNewsfeed.CONSTRUCTOR,
             SearchSavedMessages.CONSTRUCTOR,
             SearchSecretMessages.CONSTRUCTOR,
             SearchStickerSet.CONSTRUCTOR,
@@ -911,6 +930,7 @@ public class TdApi {
             SendMessage.CONSTRUCTOR,
             SendMessageAlbum.CONSTRUCTOR,
             SendMessageViewMetrics.CONSTRUCTOR,
+            SendNewsfeedEvent.CONSTRUCTOR,
             SendPassportAuthorizationForm.CONSTRUCTOR,
             SendPaymentForm.CONSTRUCTOR,
             SendPhoneNumberCode.CONSTRUCTOR,
@@ -983,6 +1003,7 @@ public class TdApi {
             SetChatTitle.CONSTRUCTOR,
             SetCloseFriends.CONSTRUCTOR,
             SetCommands.CONSTRUCTOR,
+            SetCommunityMemberAdministratorRights.CONSTRUCTOR,
             SetCommunityName.CONSTRUCTOR,
             SetCommunityNotificationSettings.CONSTRUCTOR,
             SetCommunityPermissions.CONSTRUCTOR,
@@ -1024,6 +1045,8 @@ public class TdApi {
             SetName.CONSTRUCTOR,
             SetNetworkType.CONSTRUCTOR,
             SetNewChatPrivacySettings.CONSTRUCTOR,
+            SetNewsfeedInterestCategories.CONSTRUCTOR,
+            SetNewsfeedMessageInterest.CONSTRUCTOR,
             SetOption.CONSTRUCTOR,
             SetPaidMessageReactionType.CONSTRUCTOR,
             SetPassportElement.CONSTRUCTOR,
@@ -1109,6 +1132,7 @@ public class TdApi {
             ToggleChatFolderTags.CONSTRUCTOR,
             ToggleChatGiftNotifications.CONSTRUCTOR,
             ToggleChatHasProtectedContent.CONSTRUCTOR,
+            ToggleChatIsHiddenFromChatLists.CONSTRUCTOR,
             ToggleChatIsMarkedAsUnread.CONSTRUCTOR,
             ToggleChatIsPinned.CONSTRUCTOR,
             ToggleChatIsTranslatable.CONSTRUCTOR,
@@ -1162,6 +1186,7 @@ public class TdApi {
             UploadStickerFile.CONSTRUCTOR,
             ValidateOrderInfo.CONSTRUCTOR,
             ViewMessages.CONSTRUCTOR,
+            ViewNewsfeedSponsoredMessage.CONSTRUCTOR,
             ViewPremiumFeature.CONSTRUCTOR,
             ViewSponsoredChat.CONSTRUCTOR,
             ViewTrendingStickerSets.CONSTRUCTOR,
@@ -4240,9 +4265,9 @@ public class TdApi {
      */
     public static class AuthorizationStateWaitRegistration extends AuthorizationState {
         /**
-         * Telegram terms of service.
+         * Telegram terms of service; may be null if there are no terms of service to accept.
          */
-        public TermsOfService termsOfService;
+        @Nullable public TermsOfService termsOfService;
 
         /**
          * The user is unregistered and needs to accept the terms of service and enter their first name and last name to finish registration. Call registerUser to accept the terms of service and provide the data.
@@ -4253,7 +4278,7 @@ public class TdApi {
         /**
          * The user is unregistered and needs to accept the terms of service and enter their first name and last name to finish registration. Call registerUser to accept the terms of service and provide the data.
          *
-         * @param termsOfService Telegram terms of service.
+         * @param termsOfService Telegram terms of service; may be null if there are no terms of service to accept.
          */
         public AuthorizationStateWaitRegistration(TermsOfService termsOfService) {
             this.termsOfService = termsOfService;
@@ -6415,6 +6440,10 @@ public class TdApi {
          */
         public boolean hasMediaPreviews;
         /**
+         * Widget that must be shown instead of the bot's profile; may be null if none.
+         */
+        @Nullable public BotProfileWidget profileWidget;
+        /**
          * The internal link that can be used to edit bot commands; may be null.
          */
         @Nullable public InternalLinkType editCommandsLink;
@@ -6459,12 +6488,13 @@ public class TdApi {
          * @param canGetRevenueStatistics True, if the bot's revenue statistics are available to the current user.
          * @param canManageEmojiStatus True, if the bot can manage the emoji status of the current user.
          * @param hasMediaPreviews True, if the bot has media previews.
+         * @param profileWidget Widget that must be shown instead of the bot's profile; may be null if none.
          * @param editCommandsLink The internal link that can be used to edit bot commands; may be null.
          * @param editDescriptionLink The internal link that can be used to edit the bot description; may be null.
          * @param editDescriptionMediaLink The internal link that can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null.
          * @param editSettingsLink The internal link that can be used to edit bot settings; may be null.
          */
-        public BotInfo(String shortDescription, String description, Photo photo, Animation animation, long managerBotUserId, BotMenuButton menuButton, BotCommand[] commands, String privacyPolicyUrl, ChatAdministratorRights defaultGroupAdministratorRights, ChatAdministratorRights defaultChannelAdministratorRights, AffiliateProgramInfo affiliateProgram, int webAppBackgroundLightColor, int webAppBackgroundDarkColor, int webAppHeaderLightColor, int webAppHeaderDarkColor, BotVerificationParameters verificationParameters, boolean canGetRevenueStatistics, boolean canManageEmojiStatus, boolean hasMediaPreviews, InternalLinkType editCommandsLink, InternalLinkType editDescriptionLink, InternalLinkType editDescriptionMediaLink, InternalLinkType editSettingsLink) {
+        public BotInfo(String shortDescription, String description, Photo photo, Animation animation, long managerBotUserId, BotMenuButton menuButton, BotCommand[] commands, String privacyPolicyUrl, ChatAdministratorRights defaultGroupAdministratorRights, ChatAdministratorRights defaultChannelAdministratorRights, AffiliateProgramInfo affiliateProgram, int webAppBackgroundLightColor, int webAppBackgroundDarkColor, int webAppHeaderLightColor, int webAppHeaderDarkColor, BotVerificationParameters verificationParameters, boolean canGetRevenueStatistics, boolean canManageEmojiStatus, boolean hasMediaPreviews, BotProfileWidget profileWidget, InternalLinkType editCommandsLink, InternalLinkType editDescriptionLink, InternalLinkType editDescriptionMediaLink, InternalLinkType editSettingsLink) {
             this.shortDescription = shortDescription;
             this.description = description;
             this.photo = photo;
@@ -6484,6 +6514,7 @@ public class TdApi {
             this.canGetRevenueStatistics = canGetRevenueStatistics;
             this.canManageEmojiStatus = canManageEmojiStatus;
             this.hasMediaPreviews = hasMediaPreviews;
+            this.profileWidget = profileWidget;
             this.editCommandsLink = editCommandsLink;
             this.editDescriptionLink = editDescriptionLink;
             this.editDescriptionMediaLink = editDescriptionMediaLink;
@@ -6493,7 +6524,7 @@ public class TdApi {
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = -586441582;
+        public static final int CONSTRUCTOR = -228023156;
 
         /**
          * @return this.CONSTRUCTOR
@@ -6664,6 +6695,74 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = -944407322;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Describes a widget that must be shown instead of the bot's profile.
+     */
+    public static class BotProfileWidget extends Object {
+        /**
+         * HTML code of the widget.
+         */
+        public String html;
+        /**
+         * Public data of the widget.
+         */
+        public String publicData;
+        /**
+         * Data of the widget that is specific to the current user.
+         */
+        public String chatData;
+        /**
+         * True, if the current user has started the bot. If false, then the widget must be initialized without information about the current user and their TON wallet, and canSendQueries is always false.
+         */
+        public boolean isBotStarted;
+        /**
+         * True, if the widget can send queries to the bot.
+         */
+        public boolean canSendQueries;
+        /**
+         * True, if the widget can send queries to the bot in the background.
+         */
+        public boolean canSendBackgroundQueries;
+
+        /**
+         * Describes a widget that must be shown instead of the bot's profile.
+         */
+        public BotProfileWidget() {
+        }
+
+        /**
+         * Describes a widget that must be shown instead of the bot's profile.
+         *
+         * @param html HTML code of the widget.
+         * @param publicData Public data of the widget.
+         * @param chatData Data of the widget that is specific to the current user.
+         * @param isBotStarted True, if the current user has started the bot. If false, then the widget must be initialized without information about the current user and their TON wallet, and canSendQueries is always false.
+         * @param canSendQueries True, if the widget can send queries to the bot.
+         * @param canSendBackgroundQueries True, if the widget can send queries to the bot in the background.
+         */
+        public BotProfileWidget(String html, String publicData, String chatData, boolean isBotStarted, boolean canSendQueries, boolean canSendBackgroundQueries) {
+            this.html = html;
+            this.publicData = publicData;
+            this.chatData = chatData;
+            this.isBotStarted = isBotStarted;
+            this.canSendQueries = canSendQueries;
+            this.canSendBackgroundQueries = canSendBackgroundQueries;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -402520087;
 
         /**
          * @return this.CONSTRUCTOR
@@ -9686,6 +9785,50 @@ public class TdApi {
     }
 
     /**
+     * Describes a model for recovery of lost packets in calls.
+     */
+    public static class CallPacketRecoveryModel extends Object {
+        /**
+         * Version of the model.
+         */
+        public int version;
+        /**
+         * File with the model.
+         */
+        public Document model;
+
+        /**
+         * Describes a model for recovery of lost packets in calls.
+         */
+        public CallPacketRecoveryModel() {
+        }
+
+        /**
+         * Describes a model for recovery of lost packets in calls.
+         *
+         * @param version Version of the model.
+         * @param model File with the model.
+         */
+        public CallPacketRecoveryModel(int version, Document model) {
+            this.version = version;
+            this.model = model;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -1560142125;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * This class is an abstract base class.
      * Describes the exact type of problem with a call.
      */
@@ -11423,6 +11566,10 @@ public class TdApi {
          */
         public boolean isMarkedAsUnread;
         /**
+         * True, if the chat was automatically marked as spam. The mark can be removed using markChatAsNotSpam.
+         */
+        public boolean isMarkedAsSpam;
+        /**
          * True, if the chat is a forum supergroup that must be shown in the &quot;View as topics&quot; mode, or the Saved Messages chat that must be shown in the &quot;View as chats&quot; mode.
          */
         public boolean viewAsTopics;
@@ -11558,6 +11705,7 @@ public class TdApi {
          * @param hasProtectedContent True, if chat content can't be saved locally, forwarded, or copied.
          * @param isTranslatable True, if translation of all messages in the chat must be suggested to the user.
          * @param isMarkedAsUnread True, if the chat is marked as unread.
+         * @param isMarkedAsSpam True, if the chat was automatically marked as spam. The mark can be removed using markChatAsNotSpam.
          * @param viewAsTopics True, if the chat is a forum supergroup that must be shown in the &quot;View as topics&quot; mode, or the Saved Messages chat that must be shown in the &quot;View as chats&quot; mode.
          * @param hasScheduledMessages True, if the chat has scheduled messages.
          * @param hasWelcomeMessages True, if the chat has welcome messages; for chat administrators with canChangeInfo administrator right only.
@@ -11586,7 +11734,7 @@ public class TdApi {
          * @param textCompositionParameters Default parameters for text composition with AI in the chat; may be null if none.
          * @param clientData Application-specific data associated with the chat, for example, the chat scroll position or local chat notification settings. Persistent if the message database is used.
          */
-        public Chat(long id, ChatType type, String title, ChatPhotoInfo photo, int accentColorId, long backgroundCustomEmojiId, UpgradedGiftColors upgradedGiftColors, int profileAccentColorId, long profileBackgroundCustomEmojiId, ChatPermissions permissions, Message lastMessage, ChatPosition[] positions, ChatList[] chatLists, MessageSender messageSenderId, BlockList blockList, boolean hasProtectedContent, boolean isTranslatable, boolean isMarkedAsUnread, boolean viewAsTopics, boolean hasScheduledMessages, boolean hasWelcomeMessages, boolean canBeDeletedOnlyForSelf, boolean canBeDeletedForAllUsers, boolean canBeReported, boolean defaultDisableNotification, int unreadCount, long lastReadInboxMessageId, long lastReadOutboxMessageId, int unreadMentionCount, int unreadReactionCount, int unreadPollVoteCount, ChatNotificationSettings notificationSettings, ChatAvailableReactions availableReactions, int messageAutoDeleteTime, EmojiStatus emojiStatus, ChatBackground background, ChatTheme theme, ChatActionBar actionBar, BusinessBotManageBar businessBotManageBar, VideoChat videoChat, ChatJoinRequestsInfo pendingJoinRequests, long replyMarkupMessageId, DraftMessage draftMessage, TextCompositionParameters textCompositionParameters, String clientData) {
+        public Chat(long id, ChatType type, String title, ChatPhotoInfo photo, int accentColorId, long backgroundCustomEmojiId, UpgradedGiftColors upgradedGiftColors, int profileAccentColorId, long profileBackgroundCustomEmojiId, ChatPermissions permissions, Message lastMessage, ChatPosition[] positions, ChatList[] chatLists, MessageSender messageSenderId, BlockList blockList, boolean hasProtectedContent, boolean isTranslatable, boolean isMarkedAsUnread, boolean isMarkedAsSpam, boolean viewAsTopics, boolean hasScheduledMessages, boolean hasWelcomeMessages, boolean canBeDeletedOnlyForSelf, boolean canBeDeletedForAllUsers, boolean canBeReported, boolean defaultDisableNotification, int unreadCount, long lastReadInboxMessageId, long lastReadOutboxMessageId, int unreadMentionCount, int unreadReactionCount, int unreadPollVoteCount, ChatNotificationSettings notificationSettings, ChatAvailableReactions availableReactions, int messageAutoDeleteTime, EmojiStatus emojiStatus, ChatBackground background, ChatTheme theme, ChatActionBar actionBar, BusinessBotManageBar businessBotManageBar, VideoChat videoChat, ChatJoinRequestsInfo pendingJoinRequests, long replyMarkupMessageId, DraftMessage draftMessage, TextCompositionParameters textCompositionParameters, String clientData) {
             this.id = id;
             this.type = type;
             this.title = title;
@@ -11605,6 +11753,7 @@ public class TdApi {
             this.hasProtectedContent = hasProtectedContent;
             this.isTranslatable = isTranslatable;
             this.isMarkedAsUnread = isMarkedAsUnread;
+            this.isMarkedAsSpam = isMarkedAsSpam;
             this.viewAsTopics = viewAsTopics;
             this.hasScheduledMessages = hasScheduledMessages;
             this.hasWelcomeMessages = hasWelcomeMessages;
@@ -11637,7 +11786,7 @@ public class TdApi {
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = 765433541;
+        public static final int CONSTRUCTOR = 514365315;
 
         /**
          * @return this.CONSTRUCTOR
@@ -21415,6 +21564,50 @@ public class TdApi {
     }
 
     /**
+     * Describes an administrator of a community.
+     */
+    public static class CommunityAdministrator extends Object {
+        /**
+         * Identifier of the user.
+         */
+        public long userId;
+        /**
+         * Status of the user in the community; communityMemberStatusCreator or communityMemberStatusAdministrator.
+         */
+        public CommunityMemberStatus status;
+
+        /**
+         * Describes an administrator of a community.
+         */
+        public CommunityAdministrator() {
+        }
+
+        /**
+         * Describes an administrator of a community.
+         *
+         * @param userId Identifier of the user.
+         * @param status Status of the user in the community; communityMemberStatusCreator or communityMemberStatusAdministrator.
+         */
+        public CommunityAdministrator(long userId, CommunityMemberStatus status) {
+            this.userId = userId;
+            this.status = status;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1126693316;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Describes rights of the administrator in a community.
      */
     public static class CommunityAdministratorRights extends Object {
@@ -21466,6 +21659,138 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = -954068218;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Represents a list of administrators of a community.
+     */
+    public static class CommunityAdministrators extends Object {
+        /**
+         * List of the administrators.
+         */
+        public CommunityAdministrator[] administrators;
+
+        /**
+         * Represents a list of administrators of a community.
+         */
+        public CommunityAdministrators() {
+        }
+
+        /**
+         * Represents a list of administrators of a community.
+         *
+         * @param administrators List of the administrators.
+         */
+        public CommunityAdministrators(CommunityAdministrator[] administrators) {
+            this.administrators = administrators;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1708062536;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Describes a member banned in a community.
+     */
+    public static class CommunityBannedMember extends Object {
+        /**
+         * Identifier of the banned member.
+         */
+        public MessageSender memberId;
+        /**
+         * Identifier of the user who banned the member.
+         */
+        public long bannedByUserId;
+        /**
+         * Point in time (Unix timestamp) when the member was banned.
+         */
+        public int banDate;
+
+        /**
+         * Describes a member banned in a community.
+         */
+        public CommunityBannedMember() {
+        }
+
+        /**
+         * Describes a member banned in a community.
+         *
+         * @param memberId Identifier of the banned member.
+         * @param bannedByUserId Identifier of the user who banned the member.
+         * @param banDate Point in time (Unix timestamp) when the member was banned.
+         */
+        public CommunityBannedMember(MessageSender memberId, long bannedByUserId, int banDate) {
+            this.memberId = memberId;
+            this.bannedByUserId = bannedByUserId;
+            this.banDate = banDate;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -954164280;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Represents a list of members banned in a community.
+     */
+    public static class CommunityBannedMembers extends Object {
+        /**
+         * Approximate total number of banned members found.
+         */
+        public int totalCount;
+        /**
+         * List of the banned members.
+         */
+        public CommunityBannedMember[] members;
+
+        /**
+         * Represents a list of members banned in a community.
+         */
+        public CommunityBannedMembers() {
+        }
+
+        /**
+         * Represents a list of members banned in a community.
+         *
+         * @param totalCount Approximate total number of banned members found.
+         * @param members List of the banned members.
+         */
+        public CommunityBannedMembers(int totalCount, CommunityBannedMember[] members) {
+            this.totalCount = totalCount;
+            this.members = members;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -370599715;
 
         /**
          * @return this.CONSTRUCTOR
@@ -28674,6 +28999,10 @@ public class TdApi {
          */
         public boolean isPremium;
         /**
+         * True, if the gift is new and must be marked with a &quot;NEW&quot; badge.
+         */
+        public boolean isNew;
+        /**
          * Information about the auction at which the gift can be purchased; may be null if the gift can be purchased directly.
          */
         @Nullable public GiftAuction auctionInfo;
@@ -28721,6 +29050,7 @@ public class TdApi {
          * @param hasColors True, if the gift can be used to customize the user's name, and backgrounds of profile photo, reply header, and link preview.
          * @param isForBirthday True, if the gift is a birthday gift.
          * @param isPremium True, if the gift can be bought only by Telegram Premium subscribers.
+         * @param isNew True, if the gift is new and must be marked with a &quot;NEW&quot; badge.
          * @param auctionInfo Information about the auction at which the gift can be purchased; may be null if the gift can be purchased directly.
          * @param nextSendDate Point in time (Unix timestamp) when the gift can next be sent by the current user; may be 0 or a date in the past. If the date is in the future, then call canSendGift to get the reason why the gift can't be sent now.
          * @param userLimits Number of times the gift can be purchased by the current user; may be null if not limited.
@@ -28729,7 +29059,7 @@ public class TdApi {
          * @param firstSendDate Point in time (Unix timestamp) when the gift was sent for the first time; for sold-out gifts only.
          * @param lastSendDate Point in time (Unix timestamp) when the gift was sent for the last time; for sold-out gifts only.
          */
-        public Gift(long id, long publisherChatId, Sticker sticker, long starCount, long defaultSellStarCount, long upgradeStarCount, int upgradeVariantCount, boolean hasColors, boolean isForBirthday, boolean isPremium, GiftAuction auctionInfo, int nextSendDate, GiftPurchaseLimits userLimits, GiftPurchaseLimits overallLimits, GiftBackground background, int firstSendDate, int lastSendDate) {
+        public Gift(long id, long publisherChatId, Sticker sticker, long starCount, long defaultSellStarCount, long upgradeStarCount, int upgradeVariantCount, boolean hasColors, boolean isForBirthday, boolean isPremium, boolean isNew, GiftAuction auctionInfo, int nextSendDate, GiftPurchaseLimits userLimits, GiftPurchaseLimits overallLimits, GiftBackground background, int firstSendDate, int lastSendDate) {
             this.id = id;
             this.publisherChatId = publisherChatId;
             this.sticker = sticker;
@@ -28740,6 +29070,7 @@ public class TdApi {
             this.hasColors = hasColors;
             this.isForBirthday = isForBirthday;
             this.isPremium = isPremium;
+            this.isNew = isNew;
             this.auctionInfo = auctionInfo;
             this.nextSendDate = nextSendDate;
             this.userLimits = userLimits;
@@ -28752,7 +29083,7 @@ public class TdApi {
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = 1567244615;
+        public static final int CONSTRUCTOR = -92960776;
 
         /**
          * @return this.CONSTRUCTOR
@@ -29696,7 +30027,7 @@ public class TdApi {
 
     /**
      * This class is an abstract base class.
-     * Describes a transaction that must be sent from the TON wallet of the current user to buy an upgraded gift on-chain, put it up for sale, change its price, or cancel its sale.
+     * Describes a transaction that must be sent from the TON wallet of the current user.
      */
     public abstract static class GiftOnChainSaleTransaction extends Object {
         /**
@@ -30513,7 +30844,7 @@ public class TdApi {
      */
     public static class GiftsForResale extends Object {
         /**
-         * Total number of gifts found.
+         * Approximate total number of gifts found.
          */
         public int totalCount;
         /**
@@ -30546,7 +30877,7 @@ public class TdApi {
         /**
          * Describes gifts available for resale.
          *
-         * @param totalCount Total number of gifts found.
+         * @param totalCount Approximate total number of gifts found.
          * @param gifts The gifts.
          * @param models Available models; for searchGiftsForResale requests without offset and attributes only.
          * @param symbols Available symbols; for searchGiftsForResale requests without offset and attributes only.
@@ -42086,7 +42417,7 @@ public class TdApi {
      */
     public static class InputSuggestedPostInfo extends Object {
         /**
-         * Price of the suggested post; pass null to suggest a post without payment. If the current user isn't an administrator of the channel direct messages chat and doesn't have enough funds to pay for the post, then the error &quot;BALANCE_TOO_LOW&quot; will be returned immediately.
+         * Price of the suggested post; pass null to suggest a post without payment; suggestedPostPriceGram isn't supported. If the current user isn't an administrator of the channel direct messages chat and doesn't have enough funds to pay for the post, then the error &quot;BALANCE_TOO_LOW&quot; will be returned immediately.
          */
         public SuggestedPostPrice price;
         /**
@@ -42103,7 +42434,7 @@ public class TdApi {
         /**
          * Contains information about a post to suggest.
          *
-         * @param price Price of the suggested post; pass null to suggest a post without payment. If the current user isn't an administrator of the channel direct messages chat and doesn't have enough funds to pay for the post, then the error &quot;BALANCE_TOO_LOW&quot; will be returned immediately.
+         * @param price Price of the suggested post; pass null to suggest a post without payment; suggestedPostPriceGram isn't supported. If the current user isn't an administrator of the channel direct messages chat and doesn't have enough funds to pay for the post, then the error &quot;BALANCE_TOO_LOW&quot; will be returned immediately.
          * @param sendDate Point in time (Unix timestamp) when the post is expected to be published; pass 0 if the date isn't restricted. If specified, then the date must be getOption(&quot;suggested_post_send_delay_min&quot;)-getOption(&quot;suggested_post_send_delay_max&quot;) seconds in the future.
          */
         public InputSuggestedPostInfo(SuggestedPostPrice price, int sendDate) {
@@ -57963,6 +58294,8 @@ public class TdApi {
             MessageSourceChatEventLog.CONSTRUCTOR,
             MessageSourceNotification.CONSTRUCTOR,
             MessageSourceScreenshot.CONSTRUCTOR,
+            MessageSourceNewsfeed.CONSTRUCTOR,
+            MessageSourceStory.CONSTRUCTOR,
             MessageSourceOther.CONSTRUCTOR
         })
         public @interface Constructors {}
@@ -58220,6 +58553,56 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = 469982474;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * The message is from the newsfeed, including recommended messages.
+     */
+    public static class MessageSourceNewsfeed extends MessageSource {
+
+        /**
+         * The message is from the newsfeed, including recommended messages.
+         */
+        public MessageSourceNewsfeed() {
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 201379686;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * The message is from a story; for example, the message was reposted to a story.
+     */
+    public static class MessageSourceStory extends MessageSource {
+
+        /**
+         * The message is from a story; for example, the message was reposted to a story.
+         */
+        public MessageSourceStory() {
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 2031513870;
 
         /**
          * @return this.CONSTRUCTOR
@@ -59161,6 +59544,696 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = -2147463841;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * This class is an abstract base class.
+     * Describes an action with a message or a chat from the newsfeed that can't be observed by the server.
+     */
+    public abstract static class NewsfeedAction extends Object {
+        /**
+         * Describes possible values returned by getConstructor().
+         */
+        @Retention(RetentionPolicy.SOURCE)
+        @IntDef({
+            NewsfeedActionShareMessage.CONSTRUCTOR,
+            NewsfeedActionCopyMessageLink.CONSTRUCTOR,
+            NewsfeedActionOpenLink.CONSTRUCTOR,
+            NewsfeedActionOpenMedia.CONSTRUCTOR,
+            NewsfeedActionHideChat.CONSTRUCTOR,
+            NewsfeedActionOpenChat.CONSTRUCTOR,
+            NewsfeedActionOpenMessage.CONSTRUCTOR,
+            NewsfeedActionOpenInstantView.CONSTRUCTOR
+        })
+        public @interface Constructors {}
+
+        /**
+         * @return identifier uniquely determining type of the object.
+         */
+        @Constructors
+        @Override
+        public abstract int getConstructor();
+        /**
+         * Default class constructor.
+         */
+        public NewsfeedAction() {
+        }
+    }
+
+    /**
+     * The message was shared outside of the app.
+     */
+    public static class NewsfeedActionShareMessage extends NewsfeedAction {
+
+        /**
+         * The message was shared outside of the app.
+         */
+        public NewsfeedActionShareMessage() {
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 961955251;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * A link to the message was copied.
+     */
+    public static class NewsfeedActionCopyMessageLink extends NewsfeedAction {
+
+        /**
+         * A link to the message was copied.
+         */
+        public NewsfeedActionCopyMessageLink() {
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1429737588;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * A link from the message was opened.
+     */
+    public static class NewsfeedActionOpenLink extends NewsfeedAction {
+        /**
+         * Pass true if the link was opened in the in-app browser; pass false if the link was opened in an external browser.
+         */
+        public boolean isInApp;
+
+        /**
+         * A link from the message was opened.
+         */
+        public NewsfeedActionOpenLink() {
+        }
+
+        /**
+         * A link from the message was opened.
+         *
+         * @param isInApp Pass true if the link was opened in the in-app browser; pass false if the link was opened in an external browser.
+         */
+        public NewsfeedActionOpenLink(boolean isInApp) {
+            this.isInApp = isInApp;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -1622155566;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * A media file from the message was opened.
+     */
+    public static class NewsfeedActionOpenMedia extends NewsfeedAction {
+        /**
+         * Type of the opened file; must be one of fileTypeAnimation, fileTypeAudio, fileTypeDocument, fileTypePhoto, fileTypeVideo, fileTypeVideoNote, or fileTypeVoiceNote.
+         */
+        public FileType fileType;
+
+        /**
+         * A media file from the message was opened.
+         */
+        public NewsfeedActionOpenMedia() {
+        }
+
+        /**
+         * A media file from the message was opened.
+         *
+         * @param fileType Type of the opened file; must be one of fileTypeAnimation, fileTypeAudio, fileTypeDocument, fileTypePhoto, fileTypeVideo, fileTypeVideoNote, or fileTypeVoiceNote.
+         */
+        public NewsfeedActionOpenMedia(FileType fileType) {
+            this.fileType = fileType;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -1138960608;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * The chat was hidden in the newsfeed.
+     */
+    public static class NewsfeedActionHideChat extends NewsfeedAction {
+
+        /**
+         * The chat was hidden in the newsfeed.
+         */
+        public NewsfeedActionHideChat() {
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -2121453993;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * The chat was opened from the newsfeed.
+     */
+    public static class NewsfeedActionOpenChat extends NewsfeedAction {
+
+        /**
+         * The chat was opened from the newsfeed.
+         */
+        public NewsfeedActionOpenChat() {
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 2027328975;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * The message was opened in the chat.
+     */
+    public static class NewsfeedActionOpenMessage extends NewsfeedAction {
+
+        /**
+         * The message was opened in the chat.
+         */
+        public NewsfeedActionOpenMessage() {
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -1016360307;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * An Instant View of a link from the message was opened.
+     */
+    public static class NewsfeedActionOpenInstantView extends NewsfeedAction {
+
+        /**
+         * An Instant View of a link from the message was opened.
+         */
+        public NewsfeedActionOpenInstantView() {
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 822765576;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Contains a list of interest categories.
+     */
+    public static class NewsfeedInterestCategories extends Object {
+        /**
+         * List of available interest categories.
+         */
+        public NewsfeedInterestCategory[] categories;
+        /**
+         * Identifiers of the interest categories chosen by the current user.
+         */
+        public int[] selectedCategoryIds;
+
+        /**
+         * Contains a list of interest categories.
+         */
+        public NewsfeedInterestCategories() {
+        }
+
+        /**
+         * Contains a list of interest categories.
+         *
+         * @param categories List of available interest categories.
+         * @param selectedCategoryIds Identifiers of the interest categories chosen by the current user.
+         */
+        public NewsfeedInterestCategories(NewsfeedInterestCategory[] categories, int[] selectedCategoryIds) {
+            this.categories = categories;
+            this.selectedCategoryIds = selectedCategoryIds;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -693437440;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Describes an interest category used to recommend messages for the newsfeed.
+     */
+    public static class NewsfeedInterestCategory extends Object {
+        /**
+         * Unique identifier of the category.
+         */
+        public int id;
+        /**
+         * Title of the category.
+         */
+        public String title;
+        /**
+         * Emoji corresponding to the category; may be empty.
+         */
+        public String emoji;
+        /**
+         * Identifier of the custom emoji corresponding to the category; 0 if none.
+         */
+        public long customEmojiId;
+
+        /**
+         * Describes an interest category used to recommend messages for the newsfeed.
+         */
+        public NewsfeedInterestCategory() {
+        }
+
+        /**
+         * Describes an interest category used to recommend messages for the newsfeed.
+         *
+         * @param id Unique identifier of the category.
+         * @param title Title of the category.
+         * @param emoji Emoji corresponding to the category; may be empty.
+         * @param customEmojiId Identifier of the custom emoji corresponding to the category; 0 if none.
+         */
+        public NewsfeedInterestCategory(int id, String title, String emoji, long customEmojiId) {
+            this.id = id;
+            this.title = title;
+            this.emoji = emoji;
+            this.customEmojiId = customEmojiId;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 632789775;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * This class is an abstract base class.
+     * Describes an item in the list of recommended messages from the newsfeed.
+     */
+    public abstract static class NewsfeedItem extends Object {
+        /**
+         * Describes possible values returned by getConstructor().
+         */
+        @Retention(RetentionPolicy.SOURCE)
+        @IntDef({
+            NewsfeedItemMessage.CONSTRUCTOR,
+            NewsfeedItemMessageAlbum.CONSTRUCTOR,
+            NewsfeedItemInterestCategories.CONSTRUCTOR
+        })
+        public @interface Constructors {}
+
+        /**
+         * @return identifier uniquely determining type of the object.
+         */
+        @Constructors
+        @Override
+        public abstract int getConstructor();
+        /**
+         * Default class constructor.
+         */
+        public NewsfeedItem() {
+        }
+    }
+
+    /**
+     * A message.
+     */
+    public static class NewsfeedItemMessage extends NewsfeedItem {
+        /**
+         * The message.
+         */
+        public Message message;
+        /**
+         * 1-based rank of the message in the list of recommended messages.
+         */
+        public int recommendationRank;
+
+        /**
+         * A message.
+         */
+        public NewsfeedItemMessage() {
+        }
+
+        /**
+         * A message.
+         *
+         * @param message The message.
+         * @param recommendationRank 1-based rank of the message in the list of recommended messages.
+         */
+        public NewsfeedItemMessage(Message message, int recommendationRank) {
+            this.message = message;
+            this.recommendationRank = recommendationRank;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -659215480;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * An album of messages.
+     */
+    public static class NewsfeedItemMessageAlbum extends NewsfeedItem {
+        /**
+         * The messages in the album in the order of increasing message identifiers.
+         */
+        public Message[] messages;
+        /**
+         * 1-based rank of the first message of the album in the list of recommended messages; the other messages of the album have consecutive ranks.
+         */
+        public int firstRecommendationRank;
+
+        /**
+         * An album of messages.
+         */
+        public NewsfeedItemMessageAlbum() {
+        }
+
+        /**
+         * An album of messages.
+         *
+         * @param messages The messages in the album in the order of increasing message identifiers.
+         * @param firstRecommendationRank 1-based rank of the first message of the album in the list of recommended messages; the other messages of the album have consecutive ranks.
+         */
+        public NewsfeedItemMessageAlbum(Message[] messages, int firstRecommendationRank) {
+            this.messages = messages;
+            this.firstRecommendationRank = firstRecommendationRank;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 149473074;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * A block for choosing interest categories of the user. Use getNewsfeedInterestCategories to get the list of available interest categories.
+     */
+    public static class NewsfeedItemInterestCategories extends NewsfeedItem {
+
+        /**
+         * A block for choosing interest categories of the user. Use getNewsfeedInterestCategories to get the list of available interest categories.
+         */
+        public NewsfeedItemInterestCategories() {
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1725218673;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Describes a position in the newsfeed.
+     */
+    public static class NewsfeedPosition extends Object {
+        /**
+         * Point in time (Unix timestamp) when the message was sent.
+         */
+        public int date;
+        /**
+         * Identifier of the channel chat that sent the message.
+         */
+        public long chatId;
+        /**
+         * Identifier of the message.
+         */
+        public long messageId;
+
+        /**
+         * Describes a position in the newsfeed.
+         */
+        public NewsfeedPosition() {
+        }
+
+        /**
+         * Describes a position in the newsfeed.
+         *
+         * @param date Point in time (Unix timestamp) when the message was sent.
+         * @param chatId Identifier of the channel chat that sent the message.
+         * @param messageId Identifier of the message.
+         */
+        public NewsfeedPosition(int date, long chatId, long messageId) {
+            this.date = date;
+            this.chatId = chatId;
+            this.messageId = messageId;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 661342614;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Describes a message recommendation from the newsfeed.
+     */
+    public static class NewsfeedRecommendation extends Object {
+        /**
+         * Identifier of the list of recommendations.
+         */
+        public long recommendationId;
+        /**
+         * Rank of the recommended message in the list of recommendations.
+         */
+        public int rank;
+
+        /**
+         * Describes a message recommendation from the newsfeed.
+         */
+        public NewsfeedRecommendation() {
+        }
+
+        /**
+         * Describes a message recommendation from the newsfeed.
+         *
+         * @param recommendationId Identifier of the list of recommendations.
+         * @param rank Rank of the recommended message in the list of recommendations.
+         */
+        public NewsfeedRecommendation(long recommendationId, int rank) {
+            this.recommendationId = recommendationId;
+            this.rank = rank;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 591078619;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Contains a list of recommended messages from the newsfeed.
+     */
+    public static class NewsfeedRecommendations extends Object {
+        /**
+         * Unique identifier of the list of recommendations.
+         */
+        public long recommendationId;
+        /**
+         * The list of recommended items.
+         */
+        public NewsfeedItem[] items;
+
+        /**
+         * Contains a list of recommended messages from the newsfeed.
+         */
+        public NewsfeedRecommendations() {
+        }
+
+        /**
+         * Contains a list of recommended messages from the newsfeed.
+         *
+         * @param recommendationId Unique identifier of the list of recommendations.
+         * @param items The list of recommended items.
+         */
+        public NewsfeedRecommendations(long recommendationId, NewsfeedItem[] items) {
+            this.recommendationId = recommendationId;
+            this.items = items;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -1825688399;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Contains a list of sponsored messages to be shown in the newsfeed.
+     */
+    public static class NewsfeedSponsoredMessages extends Object {
+        /**
+         * List of sponsored messages.
+         */
+        public SponsoredMessage[] messages;
+        /**
+         * The minimum number of messages from the newsfeed to be shown before the first sponsored message.
+         */
+        public int messagesBeforeFirst;
+        /**
+         * The minimum number of messages from the newsfeed to be shown between sponsored messages. Sponsored messages must be shown at least two screens apart.
+         */
+        public int messagesBetween;
+
+        /**
+         * Contains a list of sponsored messages to be shown in the newsfeed.
+         */
+        public NewsfeedSponsoredMessages() {
+        }
+
+        /**
+         * Contains a list of sponsored messages to be shown in the newsfeed.
+         *
+         * @param messages List of sponsored messages.
+         * @param messagesBeforeFirst The minimum number of messages from the newsfeed to be shown before the first sponsored message.
+         * @param messagesBetween The minimum number of messages from the newsfeed to be shown between sponsored messages. Sponsored messages must be shown at least two screens apart.
+         */
+        public NewsfeedSponsoredMessages(SponsoredMessage[] messages, int messagesBeforeFirst, int messagesBetween) {
+            this.messages = messages;
+            this.messagesBeforeFirst = messagesBeforeFirst;
+            this.messagesBetween = messagesBetween;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -684327717;
 
         /**
          * @return this.CONSTRUCTOR
@@ -80742,7 +81815,7 @@ public class TdApi {
      */
     public static class SponsoredMessage extends Object {
         /**
-         * Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages.
+         * Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages, or unique among all sponsored messages from the newsfeed.
          */
         public long messageId;
         /**
@@ -80750,7 +81823,7 @@ public class TdApi {
          */
         public boolean isRecommended;
         /**
-         * True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage.
+         * True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage or reportNewsfeedSponsoredMessage.
          */
         public boolean canBeReported;
         /**
@@ -80791,9 +81864,9 @@ public class TdApi {
         /**
          * Describes a sponsored message.
          *
-         * @param messageId Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages.
+         * @param messageId Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages, or unique among all sponsored messages from the newsfeed.
          * @param isRecommended True, if the message needs to be labeled as &quot;recommended&quot; instead of &quot;sponsored&quot;.
-         * @param canBeReported True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage.
+         * @param canBeReported True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage or reportNewsfeedSponsoredMessage.
          * @param content Content of the message. Currently, can only be of the types messageText, messageAnimation, messagePhoto, or messageVideo. Video messages can be viewed fullscreen. The content must be fully downloaded before the message is shown.
          * @param sponsor Information about the sponsor of the message.
          * @param title Title of the sponsored message.
@@ -88318,7 +89391,7 @@ public class TdApi {
      */
     public static class SuggestedPostPriceGram extends SuggestedPostPrice {
         /**
-         * The amount of 1/100 of a Gram expected to be paid for the post; getOption(&quot;suggested_post_gram_cent_count_min&quot;)-getOption(&quot;suggested_post_gram_cent_count_max&quot;).
+         * The amount of 1/100 of a Gram expected to be paid for the post.
          */
         public long gramCentCount;
 
@@ -88331,7 +89404,7 @@ public class TdApi {
         /**
          * Describes price of a suggested post in TON Grams.
          *
-         * @param gramCentCount The amount of 1/100 of a Gram expected to be paid for the post; getOption(&quot;suggested_post_gram_cent_count_min&quot;)-getOption(&quot;suggested_post_gram_cent_count_max&quot;).
+         * @param gramCentCount The amount of 1/100 of a Gram expected to be paid for the post.
          */
         public SuggestedPostPriceGram(long gramCentCount) {
             this.gramCentCount = gramCentCount;
@@ -88582,6 +89655,10 @@ public class TdApi {
          */
         public boolean showMessageSender;
         /**
+         * True, if the channel isn't shown in chat lists because the current user joined it only for the newsfeed. This field is only applicable to channels.
+         */
+        public boolean isHiddenFromChatLists;
+        /**
          * True, if users need to join the supergroup before they can send messages. May be false only for discussion supergroups and channel direct messages groups.
          */
         public boolean joinToSendMessages;
@@ -88662,6 +89739,7 @@ public class TdApi {
          * @param hasLocation True, if the supergroup is connected to a location, i.e., the supergroup is a location-based supergroup.
          * @param signMessages True, if messages sent to the channel contain the name of the sender. This field is only applicable to channels.
          * @param showMessageSender True, if messages sent to the channel have information about the sender user. This field is only applicable to channels.
+         * @param isHiddenFromChatLists True, if the channel isn't shown in chat lists because the current user joined it only for the newsfeed. This field is only applicable to channels.
          * @param joinToSendMessages True, if users need to join the supergroup before they can send messages. May be false only for discussion supergroups and channel direct messages groups.
          * @param joinByRequest True, if all users directly joining the supergroup need to be approved by supergroup administrators.
          * @param isSlowModeEnabled True, if the slow mode is enabled in the supergroup.
@@ -88678,7 +89756,7 @@ public class TdApi {
          * @param paidMessageStarCount Number of Telegram Stars that must be paid by non-administrator users of the supergroup chat for each sent message.
          * @param activeStoryState State of active stories of the supergroup or channel; may be null if there are no active stories.
          */
-        public Supergroup(long id, Usernames usernames, int date, ChatMemberStatus status, int memberCount, int boostLevel, boolean hasAutomaticTranslation, boolean hasLinkedChat, boolean hasLocation, boolean signMessages, boolean showMessageSender, boolean joinToSendMessages, boolean joinByRequest, boolean isSlowModeEnabled, boolean isChannel, boolean isBroadcastGroup, boolean isForum, boolean isDirectMessagesGroup, boolean isAdministeredDirectMessagesGroup, VerificationStatus verificationStatus, boolean hasDirectMessagesGroup, boolean hasForumTabs, boolean hasForumSidebar, RestrictionInfo restrictionInfo, long paidMessageStarCount, ActiveStoryState activeStoryState) {
+        public Supergroup(long id, Usernames usernames, int date, ChatMemberStatus status, int memberCount, int boostLevel, boolean hasAutomaticTranslation, boolean hasLinkedChat, boolean hasLocation, boolean signMessages, boolean showMessageSender, boolean isHiddenFromChatLists, boolean joinToSendMessages, boolean joinByRequest, boolean isSlowModeEnabled, boolean isChannel, boolean isBroadcastGroup, boolean isForum, boolean isDirectMessagesGroup, boolean isAdministeredDirectMessagesGroup, VerificationStatus verificationStatus, boolean hasDirectMessagesGroup, boolean hasForumTabs, boolean hasForumSidebar, RestrictionInfo restrictionInfo, long paidMessageStarCount, ActiveStoryState activeStoryState) {
             this.id = id;
             this.usernames = usernames;
             this.date = date;
@@ -88690,6 +89768,7 @@ public class TdApi {
             this.hasLocation = hasLocation;
             this.signMessages = signMessages;
             this.showMessageSender = showMessageSender;
+            this.isHiddenFromChatLists = isHiddenFromChatLists;
             this.joinToSendMessages = joinToSendMessages;
             this.joinByRequest = joinByRequest;
             this.isSlowModeEnabled = isSlowModeEnabled;
@@ -88710,7 +89789,7 @@ public class TdApi {
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = -1673662503;
+        public static final int CONSTRUCTOR = 1081293940;
 
         /**
          * @return this.CONSTRUCTOR
@@ -92850,9 +93929,9 @@ public class TdApi {
          */
         public String name;
         /**
-         * App icon in PNG or ICO format.
+         * App icon in PNG or ICO format; may be null if the dApp has no icon.
          */
-        public Document icon;
+        @Nullable public Document icon;
 
         /**
          * The manifest is available.
@@ -92865,7 +93944,7 @@ public class TdApi {
          *
          * @param url URL of the dApp.
          * @param name Name of the dApp.
-         * @param icon App icon in PNG or ICO format.
+         * @param icon App icon in PNG or ICO format; may be null if the dApp has no icon.
          */
         public TonConnectManifestInfo(String url, String name, Document icon) {
             this.url = url;
@@ -94519,6 +95598,130 @@ public class TdApi {
     }
 
     /**
+     * Contains information about staking of TON Grams from the TON wallet of the current user.
+     */
+    public static class TonWalletStakingInfo extends Object {
+        /**
+         * True, if staking is temporarily halted; all staking operations are unavailable.
+         */
+        public boolean isHalted;
+        /**
+         * True, if new deposits aren't accepted; staked TON Grams can still be withdrawn.
+         */
+        public boolean areDepositsClosed;
+        /**
+         * Estimated annual rate of return for the current staking round as a fraction; for example, 0.114 means 11.4% per year. The rate isn't guaranteed.
+         */
+        public double annualRate;
+        /**
+         * The current value of staked TON Grams, in the smallest units of TON Grams; grows automatically as staking rewards are received.
+         */
+        public long stakedAmount;
+        /**
+         * The part of stakedAmount that can be withdrawn immediately, in the smallest units of TON Grams.
+         */
+        public long availableAmount;
+        /**
+         * The amount that will be automatically received after the end of the current staking round, in the smallest units of TON Grams.
+         */
+        public long pendingAmount;
+        /**
+         * Point in time (Unix timestamp) when the current staking round ends.
+         */
+        public int roundCloseDate;
+
+        /**
+         * Contains information about staking of TON Grams from the TON wallet of the current user.
+         */
+        public TonWalletStakingInfo() {
+        }
+
+        /**
+         * Contains information about staking of TON Grams from the TON wallet of the current user.
+         *
+         * @param isHalted True, if staking is temporarily halted; all staking operations are unavailable.
+         * @param areDepositsClosed True, if new deposits aren't accepted; staked TON Grams can still be withdrawn.
+         * @param annualRate Estimated annual rate of return for the current staking round as a fraction; for example, 0.114 means 11.4% per year. The rate isn't guaranteed.
+         * @param stakedAmount The current value of staked TON Grams, in the smallest units of TON Grams; grows automatically as staking rewards are received.
+         * @param availableAmount The part of stakedAmount that can be withdrawn immediately, in the smallest units of TON Grams.
+         * @param pendingAmount The amount that will be automatically received after the end of the current staking round, in the smallest units of TON Grams.
+         * @param roundCloseDate Point in time (Unix timestamp) when the current staking round ends.
+         */
+        public TonWalletStakingInfo(boolean isHalted, boolean areDepositsClosed, double annualRate, long stakedAmount, long availableAmount, long pendingAmount, int roundCloseDate) {
+            this.isHalted = isHalted;
+            this.areDepositsClosed = areDepositsClosed;
+            this.annualRate = annualRate;
+            this.stakedAmount = stakedAmount;
+            this.availableAmount = availableAmount;
+            this.pendingAmount = pendingAmount;
+            this.roundCloseDate = roundCloseDate;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1634118606;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Describes a staking transaction that must be sent from the TON wallet of the current user. The transaction must be signed with the default send mode for regular transfers and sent using sendTonWalletTransaction.
+     */
+    public static class TonWalletStakingTransaction extends Object {
+        /**
+         * Address on the TON blockchain to which the message must be sent.
+         */
+        public String destinationAddress;
+        /**
+         * The amount that must be attached to the message, in the smallest units of TON Grams; must be used without any changes.
+         */
+        public long gramAmount;
+        /**
+         * Body of the message.
+         */
+        public byte[] body;
+
+        /**
+         * Describes a staking transaction that must be sent from the TON wallet of the current user. The transaction must be signed with the default send mode for regular transfers and sent using sendTonWalletTransaction.
+         */
+        public TonWalletStakingTransaction() {
+        }
+
+        /**
+         * Describes a staking transaction that must be sent from the TON wallet of the current user. The transaction must be signed with the default send mode for regular transfers and sent using sendTonWalletTransaction.
+         *
+         * @param destinationAddress Address on the TON blockchain to which the message must be sent.
+         * @param gramAmount The amount that must be attached to the message, in the smallest units of TON Grams; must be used without any changes.
+         * @param body Body of the message.
+         */
+        public TonWalletStakingTransaction(String destinationAddress, long gramAmount, byte[] body) {
+            this.destinationAddress = destinationAddress;
+            this.gramAmount = gramAmount;
+            this.body = body;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -944244883;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Describes state of the wallet of the current user on the TON blockchain.
      */
     public static class TonWalletState extends Object {
@@ -94792,6 +95995,9 @@ public class TdApi {
             TonWalletTransactionTypeTelegramGiftOfferCancellation.CONSTRUCTOR,
             TonWalletTransactionTypeTelegramGiftOfferDecline.CONSTRUCTOR,
             TonWalletTransactionTypeTelegramGiftOfferExpiration.CONSTRUCTOR,
+            TonWalletTransactionTypeStakingDeposit.CONSTRUCTOR,
+            TonWalletTransactionTypeStakingWithdrawal.CONSTRUCTOR,
+            TonWalletTransactionTypeStakingWithdrawalRequest.CONSTRUCTOR,
             TonWalletTransactionTypeKeyChange.CONSTRUCTOR
         })
         public @interface Constructors {}
@@ -95527,6 +96733,107 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = -614834913;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * TON Grams were deposited for staking.
+     */
+    public static class TonWalletTransactionTypeStakingDeposit extends TonWalletTransactionType {
+        /**
+         * The deposited amount, in the smallest units of TON Grams; always negative.
+         */
+        public long amount;
+
+        /**
+         * TON Grams were deposited for staking.
+         */
+        public TonWalletTransactionTypeStakingDeposit() {
+        }
+
+        /**
+         * TON Grams were deposited for staking.
+         *
+         * @param amount The deposited amount, in the smallest units of TON Grams; always negative.
+         */
+        public TonWalletTransactionTypeStakingDeposit(long amount) {
+            this.amount = amount;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -905709914;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Staked TON Grams were withdrawn to the wallet.
+     */
+    public static class TonWalletTransactionTypeStakingWithdrawal extends TonWalletTransactionType {
+        /**
+         * The received amount including staking rewards, in the smallest units of TON Grams.
+         */
+        public long amount;
+
+        /**
+         * Staked TON Grams were withdrawn to the wallet.
+         */
+        public TonWalletTransactionTypeStakingWithdrawal() {
+        }
+
+        /**
+         * Staked TON Grams were withdrawn to the wallet.
+         *
+         * @param amount The received amount including staking rewards, in the smallest units of TON Grams.
+         */
+        public TonWalletTransactionTypeStakingWithdrawal(long amount) {
+            this.amount = amount;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -73724245;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * A withdrawal of staked TON Grams was requested. The TON Grams will be received in a separate transaction after the end of the current staking round.
+     */
+    public static class TonWalletTransactionTypeStakingWithdrawalRequest extends TonWalletTransactionType {
+
+        /**
+         * A withdrawal of staked TON Grams was requested. The TON Grams will be received in a separate transaction after the end of the current staking round.
+         */
+        public TonWalletTransactionTypeStakingWithdrawalRequest() {
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1480418712;
 
         /**
          * @return this.CONSTRUCTOR
@@ -96320,11 +97627,13 @@ public class TdApi {
             UpdateChatHasProtectedContent.CONSTRUCTOR,
             UpdateChatIsTranslatable.CONSTRUCTOR,
             UpdateChatIsMarkedAsUnread.CONSTRUCTOR,
+            UpdateChatIsMarkedAsSpam.CONSTRUCTOR,
             UpdateChatViewAsTopics.CONSTRUCTOR,
             UpdateChatBlockList.CONSTRUCTOR,
             UpdateChatHasScheduledMessages.CONSTRUCTOR,
             UpdateChatHasWelcomeMessages.CONSTRUCTOR,
             UpdateChatFolders.CONSTRUCTOR,
+            UpdateNewsfeedReadPosition.CONSTRUCTOR,
             UpdateChatOnlineMemberCount.CONSTRUCTOR,
             UpdateSavedMessagesTopic.CONSTRUCTOR,
             UpdateSavedMessagesTopicCount.CONSTRUCTOR,
@@ -96458,6 +97767,7 @@ public class TdApi {
             UpdateNewWidgetQuery.CONSTRUCTOR,
             UpdateNewInlineWidgetQuery.CONSTRUCTOR,
             UpdateNewWidgetCopyQuery.CONSTRUCTOR,
+            UpdateNewBotProfileWidgetQuery.CONSTRUCTOR,
             UpdateNewShippingQuery.CONSTRUCTOR,
             UpdateNewPreCheckoutQuery.CONSTRUCTOR,
             UpdateNewCustomEvent.CONSTRUCTOR,
@@ -97177,9 +98487,9 @@ public class TdApi {
          */
         public long messageId;
         /**
-         * The new fact-check.
+         * The new fact-check; may be null if none.
          */
-        public FactCheck factCheck;
+        @Nullable public FactCheck factCheck;
 
         /**
          * A fact-check added to a message was changed.
@@ -97192,7 +98502,7 @@ public class TdApi {
          *
          * @param chatId Chat identifier.
          * @param messageId Message identifier.
-         * @param factCheck The new fact-check.
+         * @param factCheck The new fact-check; may be null if none.
          */
         public UpdateMessageFactCheck(long chatId, long messageId, FactCheck factCheck) {
             this.chatId = chatId;
@@ -97227,9 +98537,9 @@ public class TdApi {
          */
         public long messageId;
         /**
-         * The new information about the suggested post.
+         * The new information about the suggested post; may be null if the message is no longer a suggested post.
          */
-        public SuggestedPostInfo suggestedPostInfo;
+        @Nullable public SuggestedPostInfo suggestedPostInfo;
 
         /**
          * Information about the suggested post of a message was changed.
@@ -97242,7 +98552,7 @@ public class TdApi {
          *
          * @param chatId Chat identifier.
          * @param messageId Message identifier.
-         * @param suggestedPostInfo The new information about the suggested post.
+         * @param suggestedPostInfo The new information about the suggested post; may be null if the message is no longer a suggested post.
          */
         public UpdateMessageSuggestedPostInfo(long chatId, long messageId, SuggestedPostInfo suggestedPostInfo) {
             this.chatId = chatId;
@@ -98797,6 +100107,50 @@ public class TdApi {
     }
 
     /**
+     * A chat was automatically marked as spam or the mark was removed.
+     */
+    public static class UpdateChatIsMarkedAsSpam extends Update {
+        /**
+         * Chat identifier.
+         */
+        public long chatId;
+        /**
+         * New value of isMarkedAsSpam.
+         */
+        public boolean isMarkedAsSpam;
+
+        /**
+         * A chat was automatically marked as spam or the mark was removed.
+         */
+        public UpdateChatIsMarkedAsSpam() {
+        }
+
+        /**
+         * A chat was automatically marked as spam or the mark was removed.
+         *
+         * @param chatId Chat identifier.
+         * @param isMarkedAsSpam New value of isMarkedAsSpam.
+         */
+        public UpdateChatIsMarkedAsSpam(long chatId, boolean isMarkedAsSpam) {
+            this.chatId = chatId;
+            this.isMarkedAsSpam = isMarkedAsSpam;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1313356771;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * A chat's default appearance has changed.
      */
     public static class UpdateChatViewAsTopics extends Update {
@@ -99012,6 +100366,50 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = 1998101395;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * The position of the last read message in the newsfeed has changed.
+     */
+    public static class UpdateNewsfeedReadPosition extends Update {
+        /**
+         * Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels.
+         */
+        public int chatFolderId;
+        /**
+         * The new position of the last read message.
+         */
+        public NewsfeedPosition readPosition;
+
+        /**
+         * The position of the last read message in the newsfeed has changed.
+         */
+        public UpdateNewsfeedReadPosition() {
+        }
+
+        /**
+         * The position of the last read message in the newsfeed has changed.
+         *
+         * @param chatFolderId Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels.
+         * @param readPosition The new position of the last read message.
+         */
+        public UpdateNewsfeedReadPosition(int chatFolderId, NewsfeedPosition readPosition) {
+            this.chatFolderId = chatFolderId;
+            this.readPosition = readPosition;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 977951948;
 
         /**
          * @return this.CONSTRUCTOR
@@ -105073,6 +106471,68 @@ public class TdApi {
     }
 
     /**
+     * A new incoming query from the profile widget of the bot; for bots only.
+     */
+    public static class UpdateNewBotProfileWidgetQuery extends Update {
+        /**
+         * Unique query identifier.
+         */
+        public long id;
+        /**
+         * Identifier of the user who sent the query.
+         */
+        public long senderUserId;
+        /**
+         * Type of the query.
+         */
+        public WidgetQueryType queryType;
+        /**
+         * Data of the query.
+         */
+        public byte[] data;
+        /**
+         * TON wallet card of the user who sent the query; may be null if none.
+         */
+        @Nullable public TonWalletCard walletCard;
+
+        /**
+         * A new incoming query from the profile widget of the bot; for bots only.
+         */
+        public UpdateNewBotProfileWidgetQuery() {
+        }
+
+        /**
+         * A new incoming query from the profile widget of the bot; for bots only.
+         *
+         * @param id Unique query identifier.
+         * @param senderUserId Identifier of the user who sent the query.
+         * @param queryType Type of the query.
+         * @param data Data of the query.
+         * @param walletCard TON wallet card of the user who sent the query; may be null if none.
+         */
+        public UpdateNewBotProfileWidgetQuery(long id, long senderUserId, WidgetQueryType queryType, byte[] data, TonWalletCard walletCard) {
+            this.id = id;
+            this.senderUserId = senderUserId;
+            this.queryType = queryType;
+            this.data = data;
+            this.walletCard = walletCard;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 806361112;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * A new incoming shipping query; for bots only. Only for invoices with a flexible price.
      */
     public static class UpdateNewShippingQuery extends Update {
@@ -105887,9 +107347,9 @@ public class TdApi {
      */
     public static class UpgradeGiftResult extends Object {
         /**
-         * The upgraded gift.
+         * The upgraded gift; may be null for bots.
          */
-        public UpgradedGift gift;
+        @Nullable public UpgradedGift gift;
         /**
          * Unique identifier of the received gift for the current user.
          */
@@ -105932,7 +107392,7 @@ public class TdApi {
         /**
          * Contains result of gift upgrading.
          *
-         * @param gift The upgraded gift.
+         * @param gift The upgraded gift; may be null for bots.
          * @param receivedGiftId Unique identifier of the received gift for the current user.
          * @param isSaved True, if the gift is displayed on the user's or the channel's profile page.
          * @param canBeTransferred True, if the gift can be transferred to another owner.
@@ -117170,6 +118630,62 @@ public class TdApi {
     }
 
     /**
+     * Informs TDLib that the user opened the sponsored chat from a sponsored message in the newsfeed via the button, the name, the chat photo, a mention in the sponsored message text, or the media in the sponsored message.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class ClickNewsfeedSponsoredMessage extends Function<Ok> {
+        /**
+         * Identifier of the sponsored message.
+         */
+        public long messageId;
+        /**
+         * Pass true if the media was clicked in the sponsored message.
+         */
+        public boolean isMediaClick;
+        /**
+         * Pass true if the user expanded the video from the sponsored message fullscreen before the click.
+         */
+        public boolean fromFullscreen;
+
+        /**
+         * Default constructor for a function, which informs TDLib that the user opened the sponsored chat from a sponsored message in the newsfeed via the button, the name, the chat photo, a mention in the sponsored message text, or the media in the sponsored message.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public ClickNewsfeedSponsoredMessage() {
+        }
+
+        /**
+         * Creates a function, which informs TDLib that the user opened the sponsored chat from a sponsored message in the newsfeed via the button, the name, the chat photo, a mention in the sponsored message text, or the media in the sponsored message.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param messageId Identifier of the sponsored message.
+         * @param isMediaClick Pass true if the media was clicked in the sponsored message.
+         * @param fromFullscreen Pass true if the user expanded the video from the sponsored message fullscreen before the click.
+         */
+        public ClickNewsfeedSponsoredMessage(long messageId, boolean isMediaClick, boolean fromFullscreen) {
+            this.messageId = messageId;
+            this.isMediaClick = isMediaClick;
+            this.fromFullscreen = fromFullscreen;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1761169162;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Informs TDLib that the user clicked the Premium subscription button on the Premium features screen.
      *
      * <p> Returns {@link Ok Ok} </p>
@@ -122991,6 +124507,106 @@ public class TdApi {
     }
 
     /**
+     * Edits data of the profile widget of the bot that is specific to a user; for bots only.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class EditBotProfileWidgetChatData extends Function<Ok> {
+        /**
+         * Identifier of the user.
+         */
+        public long userId;
+        /**
+         * New data of the widget that is specific to the user.
+         */
+        public String chatData;
+
+        /**
+         * Default constructor for a function, which edits data of the profile widget of the bot that is specific to a user; for bots only.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public EditBotProfileWidgetChatData() {
+        }
+
+        /**
+         * Creates a function, which edits data of the profile widget of the bot that is specific to a user; for bots only.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param userId Identifier of the user.
+         * @param chatData New data of the widget that is specific to the user.
+         */
+        public EditBotProfileWidgetChatData(long userId, String chatData) {
+            this.userId = userId;
+            this.chatData = chatData;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -2007038994;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Edits public data of the profile widget of the bot; for bots only.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class EditBotProfileWidgetData extends Function<Ok> {
+        /**
+         * New public data of the widget.
+         */
+        public String publicData;
+        /**
+         * Time during which the public data can be cached, in seconds; 5-3600. Pass 0 to keep the current value, which is 30 by default.
+         */
+        public int cacheTime;
+
+        /**
+         * Default constructor for a function, which edits public data of the profile widget of the bot; for bots only.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public EditBotProfileWidgetData() {
+        }
+
+        /**
+         * Creates a function, which edits public data of the profile widget of the bot; for bots only.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param publicData New public data of the widget.
+         * @param cacheTime Time during which the public data can be cached, in seconds; 5-3600. Pass 0 to keep the current value, which is 30 by default.
+         */
+        public EditBotProfileWidgetData(String publicData, int cacheTime) {
+            this.publicData = publicData;
+            this.cacheTime = cacheTime;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1304244496;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Edits a business chat link of the current account. Requires a Telegram Business subscription. Returns the edited link.
      *
      * <p> Returns {@link BusinessChatLink BusinessChatLink} </p>
@@ -127186,6 +128802,106 @@ public class TdApi {
     }
 
     /**
+     * Returns the current public data of the profile widget of a bot. Must be called only if the widget is visible on the screen and asked to poll its public data.
+     *
+     * <p> Returns {@link WidgetPublicData WidgetPublicData} </p>
+     */
+    public static class GetBotProfileWidgetPublicData extends Function<WidgetPublicData> {
+        /**
+         * Identifier of the bot.
+         */
+        public long botUserId;
+
+        /**
+         * Default constructor for a function, which returns the current public data of the profile widget of a bot. Must be called only if the widget is visible on the screen and asked to poll its public data.
+         *
+         * <p> Returns {@link WidgetPublicData WidgetPublicData} </p>
+         */
+        public GetBotProfileWidgetPublicData() {
+        }
+
+        /**
+         * Creates a function, which returns the current public data of the profile widget of a bot. Must be called only if the widget is visible on the screen and asked to poll its public data.
+         *
+         * <p> Returns {@link WidgetPublicData WidgetPublicData} </p>
+         *
+         * @param botUserId Identifier of the bot.
+         */
+        public GetBotProfileWidgetPublicData(long botUserId) {
+            this.botUserId = botUserId;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -627362007;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Sends a profile widget query to a bot and returns an answer. Returns an error with code 502 if the bot fails to answer the query before the query timeout expires.
+     *
+     * <p> Returns {@link WidgetQueryAnswer WidgetQueryAnswer} </p>
+     */
+    public static class GetBotProfileWidgetQueryAnswer extends Function<WidgetQueryAnswer> {
+        /**
+         * Identifier of the bot.
+         */
+        public long botUserId;
+        /**
+         * Type of the query.
+         */
+        public WidgetQueryType queryType;
+        /**
+         * Data of the query.
+         */
+        public byte[] data;
+
+        /**
+         * Default constructor for a function, which sends a profile widget query to a bot and returns an answer. Returns an error with code 502 if the bot fails to answer the query before the query timeout expires.
+         *
+         * <p> Returns {@link WidgetQueryAnswer WidgetQueryAnswer} </p>
+         */
+        public GetBotProfileWidgetQueryAnswer() {
+        }
+
+        /**
+         * Creates a function, which sends a profile widget query to a bot and returns an answer. Returns an error with code 502 if the bot fails to answer the query before the query timeout expires.
+         *
+         * <p> Returns {@link WidgetQueryAnswer WidgetQueryAnswer} </p>
+         *
+         * @param botUserId Identifier of the bot.
+         * @param queryType Type of the query.
+         * @param data Data of the query.
+         */
+        public GetBotProfileWidgetQueryAnswer(long botUserId, WidgetQueryType queryType, byte[] data) {
+            this.botUserId = botUserId;
+            this.queryType = queryType;
+            this.data = data;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1282217105;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Returns the approximate number of bots similar to the given bot.
      *
      * <p> Returns {@link Count Count} </p>
@@ -127503,6 +129219,50 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = -997171199;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Returns a model for recovery of lost packets in calls.
+     *
+     * <p> Returns {@link CallPacketRecoveryModel CallPacketRecoveryModel} </p>
+     */
+    public static class GetCallPacketRecoveryModel extends Function<CallPacketRecoveryModel> {
+        /**
+         * Version of the model supported by the application; currently, 1 can be passed.
+         */
+        public int version;
+
+        /**
+         * Default constructor for a function, which returns a model for recovery of lost packets in calls.
+         *
+         * <p> Returns {@link CallPacketRecoveryModel CallPacketRecoveryModel} </p>
+         */
+        public GetCallPacketRecoveryModel() {
+        }
+
+        /**
+         * Creates a function, which returns a model for recovery of lost packets in calls.
+         *
+         * <p> Returns {@link CallPacketRecoveryModel CallPacketRecoveryModel} </p>
+         *
+         * @param version Version of the model supported by the application; currently, 1 can be passed.
+         */
+        public GetCallPacketRecoveryModel(int version) {
+            this.version = version;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -1839268415;
 
         /**
          * @return this.CONSTRUCTOR
@@ -130351,6 +132111,112 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = -1000408904;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Returns the list of administrators of a community; requires administrator privileges in the community.
+     *
+     * <p> Returns {@link CommunityAdministrators CommunityAdministrators} </p>
+     */
+    public static class GetCommunityAdministrators extends Function<CommunityAdministrators> {
+        /**
+         * Identifier of the community.
+         */
+        public long communityId;
+
+        /**
+         * Default constructor for a function, which returns the list of administrators of a community; requires administrator privileges in the community.
+         *
+         * <p> Returns {@link CommunityAdministrators CommunityAdministrators} </p>
+         */
+        public GetCommunityAdministrators() {
+        }
+
+        /**
+         * Creates a function, which returns the list of administrators of a community; requires administrator privileges in the community.
+         *
+         * <p> Returns {@link CommunityAdministrators CommunityAdministrators} </p>
+         *
+         * @param communityId Identifier of the community.
+         */
+        public GetCommunityAdministrators(long communityId) {
+            this.communityId = communityId;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 167928358;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Returns members banned in a community; requires canBanMembers administrator right in the community.
+     *
+     * <p> Returns {@link CommunityBannedMembers CommunityBannedMembers} </p>
+     */
+    public static class GetCommunityBannedMembers extends Function<CommunityBannedMembers> {
+        /**
+         * Identifier of the community.
+         */
+        public long communityId;
+        /**
+         * Query to search for.
+         */
+        public String query;
+        /**
+         * Number of members to skip.
+         */
+        public int offset;
+        /**
+         * The maximum number of members to be returned; up to 200.
+         */
+        public int limit;
+
+        /**
+         * Default constructor for a function, which returns members banned in a community; requires canBanMembers administrator right in the community.
+         *
+         * <p> Returns {@link CommunityBannedMembers CommunityBannedMembers} </p>
+         */
+        public GetCommunityBannedMembers() {
+        }
+
+        /**
+         * Creates a function, which returns members banned in a community; requires canBanMembers administrator right in the community.
+         *
+         * <p> Returns {@link CommunityBannedMembers CommunityBannedMembers} </p>
+         *
+         * @param communityId Identifier of the community.
+         * @param query Query to search for.
+         * @param offset Number of members to skip.
+         * @param limit The maximum number of members to be returned; up to 200.
+         */
+        public GetCommunityBannedMembers(long communityId, String query, int offset, int limit) {
+            this.communityId = communityId;
+            this.query = query;
+            this.offset = offset;
+            this.limit = limit;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1366261431;
 
         /**
          * @return this.CONSTRUCTOR
@@ -136093,6 +137959,147 @@ public class TdApi {
     }
 
     /**
+     * Returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+     *
+     * <p> Returns {@link Messages Messages} </p>
+     */
+    public static class GetNewsfeed extends Function<Messages> {
+        /**
+         * Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels.
+         */
+        public int chatFolderId;
+        /**
+         * Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if fromReadPosition is true.
+         */
+        public NewsfeedPosition fromPosition;
+        /**
+         * Pass true to get results starting from the position of the last read message.
+         */
+        public boolean fromReadPosition;
+        /**
+         * Specify 0 to get results from exactly the specified position or a negative number from -99 to -1 to get additionally -offset newer messages.
+         */
+        public int offset;
+        /**
+         * The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by the server and can be smaller than the specified limit.
+         */
+        public int limit;
+
+        /**
+         * Default constructor for a function, which returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+         *
+         * <p> Returns {@link Messages Messages} </p>
+         */
+        public GetNewsfeed() {
+        }
+
+        /**
+         * Creates a function, which returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+         *
+         * <p> Returns {@link Messages Messages} </p>
+         *
+         * @param chatFolderId Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels.
+         * @param fromPosition Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if fromReadPosition is true.
+         * @param fromReadPosition Pass true to get results starting from the position of the last read message.
+         * @param offset Specify 0 to get results from exactly the specified position or a negative number from -99 to -1 to get additionally -offset newer messages.
+         * @param limit The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by the server and can be smaller than the specified limit.
+         */
+        public GetNewsfeed(int chatFolderId, NewsfeedPosition fromPosition, boolean fromReadPosition, int offset, int limit) {
+            this.chatFolderId = chatFolderId;
+            this.fromPosition = fromPosition;
+            this.fromReadPosition = fromReadPosition;
+            this.offset = offset;
+            this.limit = limit;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -998050436;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Returns the list of interest categories, which are used to recommend messages for the newsfeed, and the categories chosen by the current user.
+     *
+     * <p> Returns {@link NewsfeedInterestCategories NewsfeedInterestCategories} </p>
+     */
+    public static class GetNewsfeedInterestCategories extends Function<NewsfeedInterestCategories> {
+
+        /**
+         * Default constructor for a function, which returns the list of interest categories, which are used to recommend messages for the newsfeed, and the categories chosen by the current user.
+         *
+         * <p> Returns {@link NewsfeedInterestCategories NewsfeedInterestCategories} </p>
+         */
+        public GetNewsfeedInterestCategories() {
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 2145491360;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Returns sponsored messages to be shown in the newsfeed. If all received sponsored messages were shown, then the method must be called again to receive more sponsored messages. If no sponsored messages were received, then the method must not be called again until the newsfeed is reopened. If no sponsored message was shown before the end of the newsfeed, then the first one must be shown after the last message.
+     *
+     * <p> Returns {@link NewsfeedSponsoredMessages NewsfeedSponsoredMessages} </p>
+     */
+    public static class GetNewsfeedSponsoredMessages extends Function<NewsfeedSponsoredMessages> {
+        /**
+         * Pass true to get sponsored messages for the newsfeed returned by getRecommendedNewsfeed; pass false to get them for the newsfeed returned by getNewsfeed.
+         */
+        public boolean forRecommendations;
+
+        /**
+         * Default constructor for a function, which returns sponsored messages to be shown in the newsfeed. If all received sponsored messages were shown, then the method must be called again to receive more sponsored messages. If no sponsored messages were received, then the method must not be called again until the newsfeed is reopened. If no sponsored message was shown before the end of the newsfeed, then the first one must be shown after the last message.
+         *
+         * <p> Returns {@link NewsfeedSponsoredMessages NewsfeedSponsoredMessages} </p>
+         */
+        public GetNewsfeedSponsoredMessages() {
+        }
+
+        /**
+         * Creates a function, which returns sponsored messages to be shown in the newsfeed. If all received sponsored messages were shown, then the method must be called again to receive more sponsored messages. If no sponsored messages were received, then the method must not be called again until the newsfeed is reopened. If no sponsored message was shown before the end of the newsfeed, then the first one must be shown after the last message.
+         *
+         * <p> Returns {@link NewsfeedSponsoredMessages NewsfeedSponsoredMessages} </p>
+         *
+         * @param forRecommendations Pass true to get sponsored messages for the newsfeed returned by getRecommendedNewsfeed; pass false to get them for the newsfeed returned by getNewsfeed.
+         */
+        public GetNewsfeedSponsoredMessages(boolean forRecommendations) {
+            this.forRecommendations = forRecommendations;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 818028672;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Returns information about an OAuth deep link. Use checkOauthRequestMatchCode, acceptOauthRequest, or declineOauthRequest to process the link.
      *
      * <p> Returns {@link OauthLinkInfo OauthLinkInfo} </p>
@@ -138280,6 +140287,56 @@ public class TdApi {
     }
 
     /**
+     * Returns recommended messages from channels for the newsfeed. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+     *
+     * <p> Returns {@link NewsfeedRecommendations NewsfeedRecommendations} </p>
+     */
+    public static class GetRecommendedNewsfeed extends Function<NewsfeedRecommendations> {
+        /**
+         * The maximum number of messages to be returned; 1-200.
+         */
+        public int limit;
+        /**
+         * Pass true if the user explicitly requested to refresh the recommendations.
+         */
+        public boolean refresh;
+
+        /**
+         * Default constructor for a function, which returns recommended messages from channels for the newsfeed. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+         *
+         * <p> Returns {@link NewsfeedRecommendations NewsfeedRecommendations} </p>
+         */
+        public GetRecommendedNewsfeed() {
+        }
+
+        /**
+         * Creates a function, which returns recommended messages from channels for the newsfeed. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+         *
+         * <p> Returns {@link NewsfeedRecommendations NewsfeedRecommendations} </p>
+         *
+         * @param limit The maximum number of messages to be returned; 1-200.
+         * @param refresh Pass true if the user explicitly requested to refresh the recommendations.
+         */
+        public GetRecommendedNewsfeed(int limit, boolean refresh) {
+            this.limit = limit;
+            this.refresh = refresh;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 111329167;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Returns a 2-step verification recovery email address that was previously set up. This method can be used to verify a password provided by the user.
      *
      * <p> Returns {@link RecoveryEmailAddress RecoveryEmailAddress} </p>
@@ -138937,7 +140994,7 @@ public class TdApi {
     }
 
     /**
-     * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings.
+     * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
      *
      * <p> Returns {@link SpeechRecognitionModels SpeechRecognitionModels} </p>
      */
@@ -138948,7 +141005,7 @@ public class TdApi {
         public int version;
 
         /**
-         * Default constructor for a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings.
+         * Default constructor for a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
          *
          * <p> Returns {@link SpeechRecognitionModels SpeechRecognitionModels} </p>
          */
@@ -138956,7 +141013,7 @@ public class TdApi {
         }
 
         /**
-         * Creates a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings.
+         * Creates a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
          *
          * <p> Returns {@link SpeechRecognitionModels SpeechRecognitionModels} </p>
          *
@@ -141289,6 +143346,85 @@ public class TdApi {
     }
 
     /**
+     * Returns a transaction for staking of TON Grams from the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The staked amount is 1000000000 less than the amount attached to the transaction; the rest will be returned to the wallet.
+     *
+     * <p> Returns {@link TonWalletStakingTransaction TonWalletStakingTransaction} </p>
+     */
+    public static class GetTonWalletStakeTransaction extends Function<TonWalletStakingTransaction> {
+        /**
+         * The amount to be attached to the transaction, in the smallest units of TON Grams; must be greater than 1000000000. Ignored if stakeAll is true.
+         */
+        public long amount;
+        /**
+         * Pass true to stake the whole balance of the wallet except the amount reserved for a future withdrawal.
+         */
+        public boolean stakeAll;
+
+        /**
+         * Default constructor for a function, which returns a transaction for staking of TON Grams from the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The staked amount is 1000000000 less than the amount attached to the transaction; the rest will be returned to the wallet.
+         *
+         * <p> Returns {@link TonWalletStakingTransaction TonWalletStakingTransaction} </p>
+         */
+        public GetTonWalletStakeTransaction() {
+        }
+
+        /**
+         * Creates a function, which returns a transaction for staking of TON Grams from the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The staked amount is 1000000000 less than the amount attached to the transaction; the rest will be returned to the wallet.
+         *
+         * <p> Returns {@link TonWalletStakingTransaction TonWalletStakingTransaction} </p>
+         *
+         * @param amount The amount to be attached to the transaction, in the smallest units of TON Grams; must be greater than 1000000000. Ignored if stakeAll is true.
+         * @param stakeAll Pass true to stake the whole balance of the wallet except the amount reserved for a future withdrawal.
+         */
+        public GetTonWalletStakeTransaction(long amount, boolean stakeAll) {
+            this.amount = amount;
+            this.stakeAll = stakeAll;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -2121395792;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Returns information about staking of TON Grams from the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The information may be up to 2 minutes old. The method must be called again 3-5 seconds after a staking transaction is sent.
+     *
+     * <p> Returns {@link TonWalletStakingInfo TonWalletStakingInfo} </p>
+     */
+    public static class GetTonWalletStakingInfo extends Function<TonWalletStakingInfo> {
+
+        /**
+         * Default constructor for a function, which returns information about staking of TON Grams from the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The information may be up to 2 minutes old. The method must be called again 3-5 seconds after a staking transaction is sent.
+         *
+         * <p> Returns {@link TonWalletStakingInfo TonWalletStakingInfo} </p>
+         */
+        public GetTonWalletStakingInfo() {
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1484750630;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Returns a TON wallet transaction by its identifier.
      *
      * <p> Returns {@link TonWalletTransaction TonWalletTransaction} </p>
@@ -141422,6 +143558,56 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = 1119847015;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Returns a transaction for withdrawal of staked TON Grams to the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The withdrawn TON Grams are either received immediately or added to tonWalletStakingInfo.pendingAmount and received automatically after the end of the current staking round.
+     *
+     * <p> Returns {@link TonWalletStakingTransaction TonWalletStakingTransaction} </p>
+     */
+    public static class GetTonWalletUnstakeTransaction extends Function<TonWalletStakingTransaction> {
+        /**
+         * The amount to withdraw, in the smallest units of TON Grams. Ignored if withdrawAll is true.
+         */
+        public long amount;
+        /**
+         * Pass true to withdraw all staked TON Grams.
+         */
+        public boolean withdrawAll;
+
+        /**
+         * Default constructor for a function, which returns a transaction for withdrawal of staked TON Grams to the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The withdrawn TON Grams are either received immediately or added to tonWalletStakingInfo.pendingAmount and received automatically after the end of the current staking round.
+         *
+         * <p> Returns {@link TonWalletStakingTransaction TonWalletStakingTransaction} </p>
+         */
+        public GetTonWalletUnstakeTransaction() {
+        }
+
+        /**
+         * Creates a function, which returns a transaction for withdrawal of staked TON Grams to the TON wallet of the current user; can be used only if getOption(&quot;can_use_ton_wallet_staking&quot;). The withdrawn TON Grams are either received immediately or added to tonWalletStakingInfo.pendingAmount and received automatically after the end of the current staking round.
+         *
+         * <p> Returns {@link TonWalletStakingTransaction TonWalletStakingTransaction} </p>
+         *
+         * @param amount The amount to withdraw, in the smallest units of TON Grams. Ignored if withdrawAll is true.
+         * @param withdrawAll Pass true to withdraw all staked TON Grams.
+         */
+        public GetTonWalletUnstakeTransaction(long amount, boolean withdrawAll) {
+            this.amount = amount;
+            this.withdrawAll = withdrawAll;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1331803964;
 
         /**
          * @return this.CONSTRUCTOR
@@ -144165,6 +146351,50 @@ public class TdApi {
     }
 
     /**
+     * Removes the spam mark from a chat that was automatically marked as spam. The chat is moved to the main chat list and its notification settings are reset to the default.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class MarkChatAsNotSpam extends Function<Ok> {
+        /**
+         * Chat identifier.
+         */
+        public long chatId;
+
+        /**
+         * Default constructor for a function, which removes the spam mark from a chat that was automatically marked as spam. The chat is moved to the main chat list and its notification settings are reset to the default.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public MarkChatAsNotSpam() {
+        }
+
+        /**
+         * Creates a function, which removes the spam mark from a chat that was automatically marked as spam. The chat is moved to the main chat list and its notification settings are reset to the default.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param chatId Chat identifier.
+         */
+        public MarkChatAsNotSpam(long chatId) {
+            this.chatId = chatId;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -2012208805;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Marks tasks of a checklist in a message as done or not done.
      *
      * <p> Returns {@link Ok Ok} </p>
@@ -146215,6 +148445,56 @@ public class TdApi {
     }
 
     /**
+     * Marks messages in the newsfeed as read up to the specified position.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class ReadNewsfeed extends Function<Ok> {
+        /**
+         * Identifier of the chat folder whose newsfeed is read; pass 0 to read the newsfeed of all joined channels.
+         */
+        public int chatFolderId;
+        /**
+         * Position of the last read message in the newsfeed.
+         */
+        public NewsfeedPosition position;
+
+        /**
+         * Default constructor for a function, which marks messages in the newsfeed as read up to the specified position.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public ReadNewsfeed() {
+        }
+
+        /**
+         * Creates a function, which marks messages in the newsfeed as read up to the specified position.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param chatFolderId Identifier of the chat folder whose newsfeed is read; pass 0 to read the newsfeed of all joined channels.
+         * @param position Position of the last read message in the newsfeed.
+         */
+        public ReadNewsfeed(int chatFolderId, NewsfeedPosition position) {
+            this.chatFolderId = chatFolderId;
+            this.position = position;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -1499504799;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Re-adds quick reply messages that failed to add. Can be called only for messages for which messageSendingStateFailed.canRetry is true and after the time specified in messageSendingStateFailed.retryAfter has passed. If a message is re-added, the corresponding message that failed to send is deleted. Returns the sent messages in the same order as the message identifiers passed in messageIds. If a message can't be re-added, null will be returned instead of the message.
      *
      * <p> Returns {@link QuickReplyMessages QuickReplyMessages} </p>
@@ -146315,7 +148595,7 @@ public class TdApi {
     }
 
     /**
-     * Recognizes speech in an audio file and returns the recognized text; can be used only if getOption(&quot;can_recognize_speech&quot;) or speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
+     * Recognizes speech in an audio file and returns the recognized text; for Telegram Premium users only, unless a speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
      *
      * <p> Returns {@link Text Text} </p>
      */
@@ -146330,7 +148610,7 @@ public class TdApi {
         public long recognitionId;
 
         /**
-         * Default constructor for a function, which recognizes speech in an audio file and returns the recognized text; can be used only if getOption(&quot;can_recognize_speech&quot;) or speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
+         * Default constructor for a function, which recognizes speech in an audio file and returns the recognized text; for Telegram Premium users only, unless a speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
          *
          * <p> Returns {@link Text Text} </p>
          */
@@ -146338,7 +148618,7 @@ public class TdApi {
         }
 
         /**
-         * Creates a function, which recognizes speech in an audio file and returns the recognized text; can be used only if getOption(&quot;can_recognize_speech&quot;) or speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
+         * Creates a function, which recognizes speech in an audio file and returns the recognized text; for Telegram Premium users only, unless a speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
          *
          * <p> Returns {@link Text Text} </p>
          *
@@ -149188,6 +151468,56 @@ public class TdApi {
     }
 
     /**
+     * Reports a sponsored message from the newsfeed to Telegram moderators.
+     *
+     * <p> Returns {@link ReportSponsoredResult ReportSponsoredResult} </p>
+     */
+    public static class ReportNewsfeedSponsoredMessage extends Function<ReportSponsoredResult> {
+        /**
+         * Identifier of the sponsored message.
+         */
+        public long messageId;
+        /**
+         * Option identifier chosen by the user; leave empty for the initial request.
+         */
+        public byte[] optionId;
+
+        /**
+         * Default constructor for a function, which reports a sponsored message from the newsfeed to Telegram moderators.
+         *
+         * <p> Returns {@link ReportSponsoredResult ReportSponsoredResult} </p>
+         */
+        public ReportNewsfeedSponsoredMessage() {
+        }
+
+        /**
+         * Creates a function, which reports a sponsored message from the newsfeed to Telegram moderators.
+         *
+         * <p> Returns {@link ReportSponsoredResult ReportSponsoredResult} </p>
+         *
+         * @param messageId Identifier of the sponsored message.
+         * @param optionId Option identifier chosen by the user; leave empty for the initial request.
+         */
+        public ReportNewsfeedSponsoredMessage(long messageId, byte[] optionId) {
+            this.messageId = messageId;
+            this.optionId = optionId;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -58841744;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Reports that the authentication code wasn't delivered via SMS to the specified phone number; for official mobile applications only.
      *
      * <p> Returns {@link Ok Ok} </p>
@@ -151018,21 +153348,29 @@ public class TdApi {
     }
 
     /**
-     * Returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction.
+     * Returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction. If more than one gift identifier is specified, then the rarity of the attributes in giftsForResale.models, giftsForResale.symbols, and giftsForResale.backdrops is upgradedGiftAttributeRarityPerMille with perMille == 0 and must not be shown.
      *
      * <p> Returns {@link GiftsForResale GiftsForResale} </p>
      */
     public static class SearchGiftsForResale extends Function<GiftsForResale> {
         /**
-         * Identifier of the regular gift that was upgraded to a unique gift.
+         * Identifiers of the regular gifts that were upgraded to unique gifts; 1-getOption(&quot;gift_resale_search_gift_count_max&quot;) identifiers.
          */
-        public long giftId;
+        public long[] giftIds;
+        /**
+         * Query to search for in names of models, symbols, and backdrops of the gifts; may be empty to return all gifts.
+         */
+        public String query;
         /**
          * Order in which the results will be sorted.
          */
         public GiftForResaleOrder order;
         /**
-         * Pass true to get only gifts suitable for crafting.
+         * Pass true to sort the results in the reverse order.
+         */
+        public boolean reverseOrder;
+        /**
+         * Pass true to get only gifts suitable for crafting; must be false if more than one gift identifier is specified, query is non-empty, or reverseOrder is true.
          */
         public boolean forCrafting;
         /**
@@ -151044,11 +153382,11 @@ public class TdApi {
          */
         public boolean forGrams;
         /**
-         * Pass true to get gifts sold on-chain on Fragment; may be true only if getOption(&quot;can_buy_on_chain_gifts&quot;) is true. Must be false if forCrafting is true or if the gift will be bought for another user or a channel chat.
+         * Pass true to get gifts sold on-chain on Fragment; may be true only if getOption(&quot;can_buy_on_chain_gifts&quot;) is true. Must be false if forCrafting is true or if the gift will be bought for another user or a channel chat. Must be false if more than one gift identifier is specified, query is non-empty, or reverseOrder is true.
          */
         public boolean forFragment;
         /**
-         * Attributes used to filter gifts. If multiple attributes of the same type are specified, then all of them are allowed. If no attributes of a specific type are specified, then all values for this attribute type are allowed.
+         * Attributes used to filter gifts. If multiple attributes of the same type are specified, then all of them are allowed. If no attributes of a specific type are specified, then all values for this attribute type are allowed. Model attributes must not be specified if more than one gift identifier is specified.
          */
         public UpgradedGiftAttributeId[] attributes;
         /**
@@ -151061,7 +153399,7 @@ public class TdApi {
         public int limit;
 
         /**
-         * Default constructor for a function, which returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction.
+         * Default constructor for a function, which returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction. If more than one gift identifier is specified, then the rarity of the attributes in giftsForResale.models, giftsForResale.symbols, and giftsForResale.backdrops is upgradedGiftAttributeRarityPerMille with perMille == 0 and must not be shown.
          *
          * <p> Returns {@link GiftsForResale GiftsForResale} </p>
          */
@@ -151069,23 +153407,27 @@ public class TdApi {
         }
 
         /**
-         * Creates a function, which returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction.
+         * Creates a function, which returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction. If more than one gift identifier is specified, then the rarity of the attributes in giftsForResale.models, giftsForResale.symbols, and giftsForResale.backdrops is upgradedGiftAttributeRarityPerMille with perMille == 0 and must not be shown.
          *
          * <p> Returns {@link GiftsForResale GiftsForResale} </p>
          *
-         * @param giftId Identifier of the regular gift that was upgraded to a unique gift.
+         * @param giftIds Identifiers of the regular gifts that were upgraded to unique gifts; 1-getOption(&quot;gift_resale_search_gift_count_max&quot;) identifiers.
+         * @param query Query to search for in names of models, symbols, and backdrops of the gifts; may be empty to return all gifts.
          * @param order Order in which the results will be sorted.
-         * @param forCrafting Pass true to get only gifts suitable for crafting.
+         * @param reverseOrder Pass true to sort the results in the reverse order.
+         * @param forCrafting Pass true to get only gifts suitable for crafting; must be false if more than one gift identifier is specified, query is non-empty, or reverseOrder is true.
          * @param forStars Pass true to get gifts that can be bought using Telegram Stars. If none of forStars, forGrams, and forFragment is true, then gifts that can be bought using Telegram Stars or TON Grams are returned, except gifts sold on-chain. The filter must be shown only if getOption(&quot;show_gift_resale_star_filter&quot;) is true and must be selected by default if getOption(&quot;select_gift_resale_star_filter_by_default&quot;) is true.
          * @param forGrams Pass true to get gifts that can be bought using TON Grams, including gifts sold on-chain using a fixed-price sale contract if getOption(&quot;can_buy_on_chain_fixed_price_gifts&quot;) is true. The filter must be shown only if getOption(&quot;show_gift_resale_gram_filter&quot;) is true and must be selected by default if getOption(&quot;select_gift_resale_gram_filter_by_default&quot;) is true.
-         * @param forFragment Pass true to get gifts sold on-chain on Fragment; may be true only if getOption(&quot;can_buy_on_chain_gifts&quot;) is true. Must be false if forCrafting is true or if the gift will be bought for another user or a channel chat.
-         * @param attributes Attributes used to filter gifts. If multiple attributes of the same type are specified, then all of them are allowed. If no attributes of a specific type are specified, then all values for this attribute type are allowed.
+         * @param forFragment Pass true to get gifts sold on-chain on Fragment; may be true only if getOption(&quot;can_buy_on_chain_gifts&quot;) is true. Must be false if forCrafting is true or if the gift will be bought for another user or a channel chat. Must be false if more than one gift identifier is specified, query is non-empty, or reverseOrder is true.
+         * @param attributes Attributes used to filter gifts. If multiple attributes of the same type are specified, then all of them are allowed. If no attributes of a specific type are specified, then all values for this attribute type are allowed. Model attributes must not be specified if more than one gift identifier is specified.
          * @param offset Offset of the first entry to return as received from the previous request with the same order and attributes; use an empty string to get the first chunk of results.
          * @param limit The maximum number of gifts to return.
          */
-        public SearchGiftsForResale(long giftId, GiftForResaleOrder order, boolean forCrafting, boolean forStars, boolean forGrams, boolean forFragment, UpgradedGiftAttributeId[] attributes, String offset, int limit) {
-            this.giftId = giftId;
+        public SearchGiftsForResale(long[] giftIds, String query, GiftForResaleOrder order, boolean reverseOrder, boolean forCrafting, boolean forStars, boolean forGrams, boolean forFragment, UpgradedGiftAttributeId[] attributes, String offset, int limit) {
+            this.giftIds = giftIds;
+            this.query = query;
             this.order = order;
+            this.reverseOrder = reverseOrder;
             this.forCrafting = forCrafting;
             this.forStars = forStars;
             this.forGrams = forGrams;
@@ -151098,7 +153440,7 @@ public class TdApi {
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = -254519160;
+        public static final int CONSTRUCTOR = -1750688227;
 
         /**
          * @return this.CONSTRUCTOR
@@ -151845,6 +154187,56 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = -1323794817;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Returns recommended messages from channels for the newsfeed that are relevant to a query. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+     *
+     * <p> Returns {@link NewsfeedRecommendations NewsfeedRecommendations} </p>
+     */
+    public static class SearchRecommendedNewsfeed extends Function<NewsfeedRecommendations> {
+        /**
+         * Query to search for; must be non-empty.
+         */
+        public String query;
+        /**
+         * The maximum number of messages to be returned; 1-200.
+         */
+        public int limit;
+
+        /**
+         * Default constructor for a function, which returns recommended messages from channels for the newsfeed that are relevant to a query. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+         *
+         * <p> Returns {@link NewsfeedRecommendations NewsfeedRecommendations} </p>
+         */
+        public SearchRecommendedNewsfeed() {
+        }
+
+        /**
+         * Creates a function, which returns recommended messages from channels for the newsfeed that are relevant to a query. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+         *
+         * <p> Returns {@link NewsfeedRecommendations NewsfeedRecommendations} </p>
+         *
+         * @param query Query to search for; must be non-empty.
+         * @param limit The maximum number of messages to be returned; 1-200.
+         */
+        public SearchRecommendedNewsfeed(String query, int limit) {
+            this.query = query;
+            this.limit = limit;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -59306482;
 
         /**
          * @return this.CONSTRUCTOR
@@ -153278,7 +155670,7 @@ public class TdApi {
     }
 
     /**
-     * Sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
+     * Sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can_use_ton_wallet&quot;) and getOption(&quot;can_send_on_chain_gift_purchase_offers&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
      *
      * <p> Returns {@link GiftOnChainPurchaseOfferTransaction GiftOnChainPurchaseOfferTransaction} </p>
      */
@@ -153297,7 +155689,7 @@ public class TdApi {
         public int duration;
 
         /**
-         * Default constructor for a function, which sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
+         * Default constructor for a function, which sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can_use_ton_wallet&quot;) and getOption(&quot;can_send_on_chain_gift_purchase_offers&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
          *
          * <p> Returns {@link GiftOnChainPurchaseOfferTransaction GiftOnChainPurchaseOfferTransaction} </p>
          */
@@ -153305,7 +155697,7 @@ public class TdApi {
         }
 
         /**
-         * Creates a function, which sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
+         * Creates a function, which sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can_use_ton_wallet&quot;) and getOption(&quot;can_send_on_chain_gift_purchase_offers&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
          *
          * <p> Returns {@link GiftOnChainPurchaseOfferTransaction GiftOnChainPurchaseOfferTransaction} </p>
          *
@@ -153702,13 +156094,21 @@ public class TdApi {
          */
         public int activeTimeInViewMs;
         /**
-         * The ratio of the post height to the viewport height in 1/1000 fractions.
+         * The ratio of the full message height to the viewport height in 1/1000 fractions, even for message previews; 0 if the full message height is unknown.
          */
         public int heightToViewportRatioPerMille;
         /**
-         * The ratio of the viewed post height to the full post height in 1/1000 fractions; 0-1000.
+         * The ratio of the viewed message height to the full message height in 1/1000 fractions; 0-1000; 0 if the full message height is unknown.
          */
         public int seenRangeRatioPerMille;
+        /**
+         * Source of the message view; pass null if unknown.
+         */
+        public MessageSource source;
+        /**
+         * The newsfeed recommendation that led to the message view; pass null if the view isn't related to a recommendation.
+         */
+        public NewsfeedRecommendation recommendation;
 
         /**
          * Default constructor for a function, which informs TDLib about details of a message view by the user from a chat, a message thread, or a forum topic history. The method must be called if the message wasn't seen for more than 300 milliseconds, the viewport was destroyed, or the total view duration exceeded 5 minutes.
@@ -153727,22 +156127,100 @@ public class TdApi {
          * @param messageId The identifier of the message being viewed.
          * @param timeInViewMs The amount of time the message was seen by at least 1 pixel, in milliseconds.
          * @param activeTimeInViewMs The amount of time the message was seen by at least 1 pixel within 15 seconds after any action from the user, in milliseconds.
-         * @param heightToViewportRatioPerMille The ratio of the post height to the viewport height in 1/1000 fractions.
-         * @param seenRangeRatioPerMille The ratio of the viewed post height to the full post height in 1/1000 fractions; 0-1000.
+         * @param heightToViewportRatioPerMille The ratio of the full message height to the viewport height in 1/1000 fractions, even for message previews; 0 if the full message height is unknown.
+         * @param seenRangeRatioPerMille The ratio of the viewed message height to the full message height in 1/1000 fractions; 0-1000; 0 if the full message height is unknown.
+         * @param source Source of the message view; pass null if unknown.
+         * @param recommendation The newsfeed recommendation that led to the message view; pass null if the view isn't related to a recommendation.
          */
-        public SendMessageViewMetrics(long chatId, long messageId, int timeInViewMs, int activeTimeInViewMs, int heightToViewportRatioPerMille, int seenRangeRatioPerMille) {
+        public SendMessageViewMetrics(long chatId, long messageId, int timeInViewMs, int activeTimeInViewMs, int heightToViewportRatioPerMille, int seenRangeRatioPerMille, MessageSource source, NewsfeedRecommendation recommendation) {
             this.chatId = chatId;
             this.messageId = messageId;
             this.timeInViewMs = timeInViewMs;
             this.activeTimeInViewMs = activeTimeInViewMs;
             this.heightToViewportRatioPerMille = heightToViewportRatioPerMille;
             this.seenRangeRatioPerMille = seenRangeRatioPerMille;
+            this.source = source;
+            this.recommendation = recommendation;
         }
 
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = 698012087;
+        public static final int CONSTRUCTOR = 1163906625;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Informs TDLib about an action with a message or a chat from the newsfeed that can't be observed by the server.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class SendNewsfeedEvent extends Function<Ok> {
+        /**
+         * Identifier of the channel chat.
+         */
+        public long chatId;
+        /**
+         * Identifier of the message; pass 0 for newsfeedActionHideChat and newsfeedActionOpenChat if the action isn't related to a message.
+         */
+        public long messageId;
+        /**
+         * The action.
+         */
+        public NewsfeedAction action;
+        /**
+         * Duration of the action, in milliseconds; for example, the time before returning to the app after a link was opened or the duration of media viewing; 0 if unknown.
+         */
+        public int durationMs;
+        /**
+         * Source of the action; pass null if unknown.
+         */
+        public MessageSource source;
+        /**
+         * The newsfeed recommendation that led to the action; pass null if the action isn't related to a recommendation.
+         */
+        public NewsfeedRecommendation recommendation;
+
+        /**
+         * Default constructor for a function, which informs TDLib about an action with a message or a chat from the newsfeed that can't be observed by the server.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public SendNewsfeedEvent() {
+        }
+
+        /**
+         * Creates a function, which informs TDLib about an action with a message or a chat from the newsfeed that can't be observed by the server.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param chatId Identifier of the channel chat.
+         * @param messageId Identifier of the message; pass 0 for newsfeedActionHideChat and newsfeedActionOpenChat if the action isn't related to a message.
+         * @param action The action.
+         * @param durationMs Duration of the action, in milliseconds; for example, the time before returning to the app after a link was opened or the duration of media viewing; 0 if unknown.
+         * @param source Source of the action; pass null if unknown.
+         * @param recommendation The newsfeed recommendation that led to the action; pass null if the action isn't related to a recommendation.
+         */
+        public SendNewsfeedEvent(long chatId, long messageId, NewsfeedAction action, int durationMs, MessageSource source, NewsfeedRecommendation recommendation) {
+            this.chatId = chatId;
+            this.messageId = messageId;
+            this.action = action;
+            this.durationMs = durationMs;
+            this.source = source;
+            this.recommendation = recommendation;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 718281484;
 
         /**
          * @return this.CONSTRUCTOR
@@ -154368,7 +156846,7 @@ public class TdApi {
     }
 
     /**
-     * Sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Use the method to send transactions described by upgradedGiftDepositInfo, giftOnChainPurchaseOfferTransaction, and GiftOnChainSaleTransaction objects.
+     * Sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Use the method to send transactions described by GiftOnChainSaleTransaction, giftOnChainPurchaseOfferTransaction, tonWalletStakingTransaction, and upgradedGiftDepositInfo objects.
      *
      * <p> Returns {@link TonWalletTransferResult TonWalletTransferResult} </p>
      */
@@ -154383,7 +156861,7 @@ public class TdApi {
         public byte[] gaslessTransactionData;
 
         /**
-         * Default constructor for a function, which sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Use the method to send transactions described by upgradedGiftDepositInfo, giftOnChainPurchaseOfferTransaction, and GiftOnChainSaleTransaction objects.
+         * Default constructor for a function, which sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Use the method to send transactions described by GiftOnChainSaleTransaction, giftOnChainPurchaseOfferTransaction, tonWalletStakingTransaction, and upgradedGiftDepositInfo objects.
          *
          * <p> Returns {@link TonWalletTransferResult TonWalletTransferResult} </p>
          */
@@ -154391,7 +156869,7 @@ public class TdApi {
         }
 
         /**
-         * Creates a function, which sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Use the method to send transactions described by upgradedGiftDepositInfo, giftOnChainPurchaseOfferTransaction, and GiftOnChainSaleTransaction objects.
+         * Creates a function, which sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can_use_ton_wallet&quot;). Use the method to send transactions described by GiftOnChainSaleTransaction, giftOnChainPurchaseOfferTransaction, tonWalletStakingTransaction, and upgradedGiftDepositInfo objects.
          *
          * <p> Returns {@link TonWalletTransferResult TonWalletTransferResult} </p>
          *
@@ -157558,6 +160036,62 @@ public class TdApi {
     }
 
     /**
+     * Changes administrator rights of a user in a community; requires canPromoteMembers administrator right in the community.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class SetCommunityMemberAdministratorRights extends Function<Ok> {
+        /**
+         * Identifier of the community.
+         */
+        public long communityId;
+        /**
+         * Identifier of the user.
+         */
+        public long userId;
+        /**
+         * New administrator rights of the user; pass null or rights with all fields set to false to demote the user.
+         */
+        public CommunityAdministratorRights rights;
+
+        /**
+         * Default constructor for a function, which changes administrator rights of a user in a community; requires canPromoteMembers administrator right in the community.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public SetCommunityMemberAdministratorRights() {
+        }
+
+        /**
+         * Creates a function, which changes administrator rights of a user in a community; requires canPromoteMembers administrator right in the community.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param communityId Identifier of the community.
+         * @param userId Identifier of the user.
+         * @param rights New administrator rights of the user; pass null or rights with all fields set to false to demote the user.
+         */
+        public SetCommunityMemberAdministratorRights(long communityId, long userId, CommunityAdministratorRights rights) {
+            this.communityId = communityId;
+            this.userId = userId;
+            this.rights = rights;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1906816635;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Changes the name of the given community; requires canChangeInfo administrator right in the community.
      *
      * <p> Returns {@link Ok Ok} </p>
@@ -159621,6 +162155,106 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = 1774139215;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Changes the list of interest categories chosen by the current user, which are used to recommend messages for the newsfeed.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class SetNewsfeedInterestCategories extends Function<Ok> {
+        /**
+         * Identifiers of the chosen interest categories; replaces the previously chosen categories.
+         */
+        public int[] categoryIds;
+
+        /**
+         * Default constructor for a function, which changes the list of interest categories chosen by the current user, which are used to recommend messages for the newsfeed.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public SetNewsfeedInterestCategories() {
+        }
+
+        /**
+         * Creates a function, which changes the list of interest categories chosen by the current user, which are used to recommend messages for the newsfeed.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param categoryIds Identifiers of the chosen interest categories; replaces the previously chosen categories.
+         */
+        public SetNewsfeedInterestCategories(int[] categoryIds) {
+            this.categoryIds = categoryIds;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 173379882;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Informs the server whether a recommended message from the newsfeed is interesting to the current user. The information is used to improve recommendations.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class SetNewsfeedMessageInterest extends Function<Ok> {
+        /**
+         * Identifier of the channel chat that sent the message.
+         */
+        public long chatId;
+        /**
+         * Identifier of the message.
+         */
+        public long messageId;
+        /**
+         * Pass true if the message is interesting to the user; pass false if the message isn't interesting to the user.
+         */
+        public boolean isInteresting;
+
+        /**
+         * Default constructor for a function, which informs the server whether a recommended message from the newsfeed is interesting to the current user. The information is used to improve recommendations.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public SetNewsfeedMessageInterest() {
+        }
+
+        /**
+         * Creates a function, which informs the server whether a recommended message from the newsfeed is interesting to the current user. The information is used to improve recommendations.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param chatId Identifier of the channel chat that sent the message.
+         * @param messageId Identifier of the message.
+         * @param isInteresting Pass true if the message is interesting to the user; pass false if the message isn't interesting to the user.
+         */
+        public SetNewsfeedMessageInterest(long chatId, long messageId, boolean isInteresting) {
+            this.chatId = chatId;
+            this.messageId = messageId;
+            this.isInteresting = isInteresting;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -178688437;
 
         /**
          * @return this.CONSTRUCTOR
@@ -163909,6 +166543,56 @@ public class TdApi {
     }
 
     /**
+     * Changes whether a channel chat is hidden from chat lists, so that its messages are shown only in the newsfeed. Can be used to join a channel to show it only in the newsfeed. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+     *
+     * <p> Returns {@link ChatJoinResult ChatJoinResult} </p>
+     */
+    public static class ToggleChatIsHiddenFromChatLists extends Function<ChatJoinResult> {
+        /**
+         * Chat identifier of the channel.
+         */
+        public long chatId;
+        /**
+         * Pass true to hide the channel from chat lists; pass false to show it in chat lists.
+         */
+        public boolean isHiddenFromChatLists;
+
+        /**
+         * Default constructor for a function, which changes whether a channel chat is hidden from chat lists, so that its messages are shown only in the newsfeed. Can be used to join a channel to show it only in the newsfeed. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+         *
+         * <p> Returns {@link ChatJoinResult ChatJoinResult} </p>
+         */
+        public ToggleChatIsHiddenFromChatLists() {
+        }
+
+        /**
+         * Creates a function, which changes whether a channel chat is hidden from chat lists, so that its messages are shown only in the newsfeed. Can be used to join a channel to show it only in the newsfeed. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+         *
+         * <p> Returns {@link ChatJoinResult ChatJoinResult} </p>
+         *
+         * @param chatId Chat identifier of the channel.
+         * @param isHiddenFromChatLists Pass true to hide the channel from chat lists; pass false to show it in chat lists.
+         */
+        public ToggleChatIsHiddenFromChatLists(long chatId, boolean isHiddenFromChatLists) {
+            this.chatId = chatId;
+            this.isHiddenFromChatLists = isHiddenFromChatLists;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 547809470;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Changes the marked as unread state of a chat.
      *
      * <p> Returns {@link Ok Ok} </p>
@@ -166704,6 +169388,50 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = 960236656;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Informs TDLib that the user viewed a sponsored message from the newsfeed.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class ViewNewsfeedSponsoredMessage extends Function<Ok> {
+        /**
+         * Identifier of the sponsored message.
+         */
+        public long messageId;
+
+        /**
+         * Default constructor for a function, which informs TDLib that the user viewed a sponsored message from the newsfeed.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public ViewNewsfeedSponsoredMessage() {
+        }
+
+        /**
+         * Creates a function, which informs TDLib that the user viewed a sponsored message from the newsfeed.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param messageId Identifier of the sponsored message.
+         */
+        public ViewNewsfeedSponsoredMessage(long messageId) {
+            this.messageId = messageId;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 2118023718;
 
         /**
          * @return this.CONSTRUCTOR
