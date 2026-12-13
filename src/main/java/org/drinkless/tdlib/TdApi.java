@@ -13,7 +13,7 @@ import java.lang.annotation.RetentionPolicy;
  * It has no inner classes, functions, or public members.
  */
 public class TdApi {
-    private static final String GIT_COMMIT_HASH = "13dc0eb1222c037858df722cb0141ec436bb23b2";
+    private static final String GIT_COMMIT_HASH = "ba53e6aefe05047ca11c476bfad519c5d580e7d5";
 
     private TdApi() {
     }
@@ -109252,7 +109252,7 @@ public class TdApi {
          */
         @Nullable public ChatPhoto publicPhoto;
         /**
-         * Identifier of the community to which the chat with the bot was added; for bots only.
+         * Identifier of the community to which the bot was added; 0 if none.
          */
         public long communityId;
         /**
@@ -109388,7 +109388,7 @@ public class TdApi {
          * @param personalPhoto User profile photo set by the current user for the contact; may be null. If null and user.profilePhoto is null, then the photo is empty; otherwise, it is unknown. If non-null, then it is the same photo as in user.profilePhoto and chat.photo. This photo isn't returned in the list of user photos.
          * @param photo User profile photo; may be null. If null and user.profilePhoto is null, then the photo is empty; otherwise, it is unknown. If non-null and personalPhoto is null, then it is the same photo as in user.profilePhoto and chat.photo.
          * @param publicPhoto User profile photo visible if the main photo is hidden by privacy settings; may be null. If null and user.profilePhoto is null, then the photo is empty; otherwise, it is unknown. If non-null and both photo and personalPhoto are null, then it is the same photo as in user.profilePhoto and chat.photo. This photo isn't returned in the list of user photos.
-         * @param communityId Identifier of the community to which the chat with the bot was added; for bots only.
+         * @param communityId Identifier of the community to which the bot was added; 0 if none.
          * @param blockList Block list to which the user is added; may be null if none.
          * @param canBeCalled True, if the user can be called.
          * @param supportsVideoCalls True, if a video call can be created with the user.
