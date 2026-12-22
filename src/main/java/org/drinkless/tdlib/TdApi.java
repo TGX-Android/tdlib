@@ -13,7 +13,7 @@ import java.lang.annotation.RetentionPolicy;
  * It has no inner classes, functions, or public members.
  */
 public class TdApi {
-    private static final String GIT_COMMIT_HASH = "ba53e6aefe05047ca11c476bfad519c5d580e7d5";
+    private static final String GIT_COMMIT_HASH = "efc8bd090f5e26358dab9019714202c79ce5723e";
 
     private TdApi() {
     }
