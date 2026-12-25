@@ -13,7 +13,7 @@ import java.lang.annotation.RetentionPolicy;
  * It has no inner classes, functions, or public members.
  */
 public class TdApi {
-    private static final String GIT_COMMIT_HASH = "efc8bd090f5e26358dab9019714202c79ce5723e";
+    private static final String GIT_COMMIT_HASH = "61f2c63ee8aa0020f00d1d937b3eefb47a466767";
 
     private TdApi() {
     }
@@ -560,6 +560,7 @@ public class TdApi {
             GetNetworkStatistics.CONSTRUCTOR,
             GetNewChatPrivacySettings.CONSTRUCTOR,
             GetNewsfeed.CONSTRUCTOR,
+            GetNewsfeedHiddenChats.CONSTRUCTOR,
             GetNewsfeedInterestCategories.CONSTRUCTOR,
             GetNewsfeedSponsoredMessages.CONSTRUCTOR,
             GetOauthLinkInfo.CONSTRUCTOR,
@@ -846,6 +847,7 @@ public class TdApi {
             ReportMessageReactions.CONSTRUCTOR,
             ReportNewsfeedSponsoredMessage.CONSTRUCTOR,
             ReportPhoneNumberCodeMissing.CONSTRUCTOR,
+            ReportSimBindingDiagnostics.CONSTRUCTOR,
             ReportSponsoredChat.CONSTRUCTOR,
             ReportStory.CONSTRUCTOR,
             ReportSupergroupAntiSpamFalsePositive.CONSTRUCTOR,
@@ -1045,8 +1047,12 @@ public class TdApi {
             SetName.CONSTRUCTOR,
             SetNetworkType.CONSTRUCTOR,
             SetNewChatPrivacySettings.CONSTRUCTOR,
+            SetNewsfeedChatIsHidden.CONSTRUCTOR,
+            SetNewsfeedExpandedView.CONSTRUCTOR,
             SetNewsfeedInterestCategories.CONSTRUCTOR,
             SetNewsfeedMessageInterest.CONSTRUCTOR,
+            SetNewsfeedRecommendedTabSelected.CONSTRUCTOR,
+            SetNewsfeedSources.CONSTRUCTOR,
             SetOption.CONSTRUCTOR,
             SetPaidMessageReactionType.CONSTRUCTOR,
             SetPassportElement.CONSTRUCTOR,
@@ -1065,6 +1071,7 @@ public class TdApi {
             SetQuickReplyShortcutName.CONSTRUCTOR,
             SetReactionNotificationSettings.CONSTRUCTOR,
             SetReadDatePrivacySettings.CONSTRUCTOR,
+            SetRecommendedNewsfeedTranslationSettings.CONSTRUCTOR,
             SetRecoveryEmailAddress.CONSTRUCTOR,
             SetSavedMessagesTagLabel.CONSTRUCTOR,
             SetScopeNotificationSettings.CONSTRUCTOR,
@@ -1175,6 +1182,7 @@ public class TdApi {
             TransferGift.CONSTRUCTOR,
             TranslateMessageRichMessage.CONSTRUCTOR,
             TranslateMessageText.CONSTRUCTOR,
+            TranslateNewsfeedMessages.CONSTRUCTOR,
             TranslateRichMessage.CONSTRUCTOR,
             TranslateText.CONSTRUCTOR,
             UnpinAllChatMessages.CONSTRUCTOR,
@@ -26428,7 +26436,7 @@ public class TdApi {
         /**
          * Hash of the entire element.
          */
-        public String hash;
+        public byte[] hash;
 
         /**
          * Contains information about an encrypted Telegram Passport element; for bots only.
@@ -26449,7 +26457,7 @@ public class TdApi {
          * @param value Unencrypted data, phone number or email address.
          * @param hash Hash of the entire element.
          */
-        public EncryptedPassportElement(PassportElementType type, byte[] data, DatedFile frontSide, DatedFile reverseSide, DatedFile selfie, DatedFile[] translation, DatedFile[] files, String value, String hash) {
+        public EncryptedPassportElement(PassportElementType type, byte[] data, DatedFile frontSide, DatedFile reverseSide, DatedFile selfie, DatedFile[] translation, DatedFile[] files, String value, byte[] hash) {
             this.type = type;
             this.data = data;
             this.frontSide = frontSide;
@@ -26464,7 +26472,7 @@ public class TdApi {
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = 2002386193;
+        public static final int CONSTRUCTOR = -878317300;
 
         /**
          * @return this.CONSTRUCTOR
@@ -27830,6 +27838,44 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = -252624564;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Contains a list of formatted texts.
+     */
+    public static class FormattedTexts extends Object {
+        /**
+         * List of formatted texts.
+         */
+        public FormattedText[] texts;
+
+        /**
+         * Contains a list of formatted texts.
+         */
+        public FormattedTexts() {
+        }
+
+        /**
+         * Contains a list of formatted texts.
+         *
+         * @param texts List of formatted texts.
+         */
+        public FormattedTexts(FormattedText[] texts) {
+            this.texts = texts;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -82765030;
 
         /**
          * @return this.CONSTRUCTOR
@@ -56371,6 +56417,50 @@ public class TdApi {
     }
 
     /**
+     * Contains identifiers of a message and the chat to which the message belongs.
+     */
+    public static class MessageFullId extends Object {
+        /**
+         * Chat identifier.
+         */
+        public long chatId;
+        /**
+         * Message identifier.
+         */
+        public long messageId;
+
+        /**
+         * Contains identifiers of a message and the chat to which the message belongs.
+         */
+        public MessageFullId() {
+        }
+
+        /**
+         * Contains identifiers of a message and the chat to which the message belongs.
+         *
+         * @param chatId Chat identifier.
+         * @param messageId Message identifier.
+         */
+        public MessageFullId(long chatId, long messageId) {
+            this.chatId = chatId;
+            this.messageId = messageId;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -856915422;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Contains information about a message created with importMessages.
      */
     public static class MessageImportInfo extends Object {
@@ -59568,7 +59658,6 @@ public class TdApi {
             NewsfeedActionCopyMessageLink.CONSTRUCTOR,
             NewsfeedActionOpenLink.CONSTRUCTOR,
             NewsfeedActionOpenMedia.CONSTRUCTOR,
-            NewsfeedActionHideChat.CONSTRUCTOR,
             NewsfeedActionOpenChat.CONSTRUCTOR,
             NewsfeedActionOpenMessage.CONSTRUCTOR,
             NewsfeedActionOpenInstantView.CONSTRUCTOR
@@ -59715,31 +59804,6 @@ public class TdApi {
     }
 
     /**
-     * The chat was hidden in the newsfeed.
-     */
-    public static class NewsfeedActionHideChat extends NewsfeedAction {
-
-        /**
-         * The chat was hidden in the newsfeed.
-         */
-        public NewsfeedActionHideChat() {
-        }
-
-        /**
-         * Identifier uniquely determining type of the object.
-         */
-        public static final int CONSTRUCTOR = -2121453993;
-
-        /**
-         * @return this.CONSTRUCTOR
-         */
-        @Override
-        public int getConstructor() {
-            return CONSTRUCTOR;
-        }
-    }
-
-    /**
      * The chat was opened from the newsfeed.
      */
     public static class NewsfeedActionOpenChat extends NewsfeedAction {
@@ -59804,6 +59868,100 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = 822765576;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Describes a channel chat hidden from the recommended newsfeed.
+     */
+    public static class NewsfeedHiddenChat extends Object {
+        /**
+         * Chat identifier of the channel.
+         */
+        public long chatId;
+        /**
+         * Point in time (Unix timestamp) when the chat was hidden.
+         */
+        public int hideDate;
+
+        /**
+         * Describes a channel chat hidden from the recommended newsfeed.
+         */
+        public NewsfeedHiddenChat() {
+        }
+
+        /**
+         * Describes a channel chat hidden from the recommended newsfeed.
+         *
+         * @param chatId Chat identifier of the channel.
+         * @param hideDate Point in time (Unix timestamp) when the chat was hidden.
+         */
+        public NewsfeedHiddenChat(long chatId, int hideDate) {
+            this.chatId = chatId;
+            this.hideDate = hideDate;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -832705393;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Contains a list of channel chats hidden from the recommended newsfeed.
+     */
+    public static class NewsfeedHiddenChats extends Object {
+        /**
+         * Approximate total number of chats found.
+         */
+        public int totalCount;
+        /**
+         * List of the hidden chats.
+         */
+        public NewsfeedHiddenChat[] chats;
+        /**
+         * The offset for the next request. If empty, then there are no more results.
+         */
+        public String nextOffset;
+
+        /**
+         * Contains a list of channel chats hidden from the recommended newsfeed.
+         */
+        public NewsfeedHiddenChats() {
+        }
+
+        /**
+         * Contains a list of channel chats hidden from the recommended newsfeed.
+         *
+         * @param totalCount Approximate total number of chats found.
+         * @param chats List of the hidden chats.
+         * @param nextOffset The offset for the next request. If empty, then there are no more results.
+         */
+        public NewsfeedHiddenChats(int totalCount, NewsfeedHiddenChat[] chats, String nextOffset) {
+            this.totalCount = totalCount;
+            this.chats = chats;
+            this.nextOffset = nextOffset;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -721382932;
 
         /**
          * @return this.CONSTRUCTOR
@@ -60184,6 +60342,74 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = -1825688399;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Contains settings of the newsfeed.
+     */
+    public static class NewsfeedSettings extends Object {
+        /**
+         * True, if messages from archived channels aren't included in the newsfeed returned by getNewsfeed.
+         */
+        public boolean excludeArchivedChats;
+        /**
+         * Identifiers of chat folders, messages from channels of which are included in the newsfeed returned by getNewsfeed; if empty, then messages from all joined channels are included. Messages from channels hidden from chat lists are always included.
+         */
+        public int[] chatFolderIds;
+        /**
+         * True, if the recommended newsfeed was selected by the user last time; otherwise, the newsfeed returned by getNewsfeed was selected.
+         */
+        public boolean isRecommendedNewsfeedSelected;
+        /**
+         * True, if messages in the newsfeed must be shown in an expanded view with larger media.
+         */
+        public boolean useExpandedView;
+        /**
+         * Language code of the language to which messages in the recommended newsfeed must be automatically translated; empty if the messages must not be translated automatically.
+         */
+        public String recommendedNewsfeedTranslationLanguageCode;
+        /**
+         * Language codes of languages, messages in which must not be translated automatically in the recommended newsfeed.
+         */
+        public String[] recommendedNewsfeedDoNotTranslateLanguageCodes;
+
+        /**
+         * Contains settings of the newsfeed.
+         */
+        public NewsfeedSettings() {
+        }
+
+        /**
+         * Contains settings of the newsfeed.
+         *
+         * @param excludeArchivedChats True, if messages from archived channels aren't included in the newsfeed returned by getNewsfeed.
+         * @param chatFolderIds Identifiers of chat folders, messages from channels of which are included in the newsfeed returned by getNewsfeed; if empty, then messages from all joined channels are included. Messages from channels hidden from chat lists are always included.
+         * @param isRecommendedNewsfeedSelected True, if the recommended newsfeed was selected by the user last time; otherwise, the newsfeed returned by getNewsfeed was selected.
+         * @param useExpandedView True, if messages in the newsfeed must be shown in an expanded view with larger media.
+         * @param recommendedNewsfeedTranslationLanguageCode Language code of the language to which messages in the recommended newsfeed must be automatically translated; empty if the messages must not be translated automatically.
+         * @param recommendedNewsfeedDoNotTranslateLanguageCodes Language codes of languages, messages in which must not be translated automatically in the recommended newsfeed.
+         */
+        public NewsfeedSettings(boolean excludeArchivedChats, int[] chatFolderIds, boolean isRecommendedNewsfeedSelected, boolean useExpandedView, String recommendedNewsfeedTranslationLanguageCode, String[] recommendedNewsfeedDoNotTranslateLanguageCodes) {
+            this.excludeArchivedChats = excludeArchivedChats;
+            this.chatFolderIds = chatFolderIds;
+            this.isRecommendedNewsfeedSelected = isRecommendedNewsfeedSelected;
+            this.useExpandedView = useExpandedView;
+            this.recommendedNewsfeedTranslationLanguageCode = recommendedNewsfeedTranslationLanguageCode;
+            this.recommendedNewsfeedDoNotTranslateLanguageCodes = recommendedNewsfeedDoNotTranslateLanguageCodes;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -1590083762;
 
         /**
          * @return this.CONSTRUCTOR
@@ -81436,6 +81662,338 @@ public class TdApi {
     }
 
     /**
+     * Describes a diagnostic event for SIM card binding.
+     */
+    public static class SimBindingDiagnosticEvent extends Object {
+        /**
+         * Unique identifier of the event; exactly 16 lowercase hexadecimal characters. The identifier must be kept the same when the event is sent again.
+         */
+        public String id;
+        /**
+         * Identifier of a group of related events in the same format as the identifier of the event; pass an empty string if none.
+         */
+        public String correlationId;
+        /**
+         * Reason for the event; one of &quot;foreground&quot;, &quot;resume&quot;, &quot;subscription_changed&quot;, &quot;background&quot;, &quot;bind&quot;, &quot;recovery&quot;, &quot;login&quot;, &quot;logout&quot;.
+         */
+        public String trigger;
+        /**
+         * Type of the network used by the device; one of &quot;wifi&quot;, &quot;cellular&quot;, &quot;offline&quot;, &quot;other&quot;.
+         */
+        public String networkType;
+        /**
+         * Point in time (Unix timestamp) when the event happened according to the device clock.
+         */
+        public int date;
+        /**
+         * Current subscriptions of SIM cards in the device; up to 8. Pass an empty list if unknown.
+         */
+        public SimBindingDiagnosticSubscription[] subscriptions;
+        /**
+         * Number of active subscriptions of SIM cards in the device; 0-8; pass -1 if unknown. Must be non-negative if subscriptions are unknown.
+         */
+        public int activeSubscriptionCount;
+        /**
+         * The duration of the application being in the background, in seconds; 0-31536000; pass -1 if unknown.
+         */
+        public int backgroundDuration;
+        /**
+         * The duration of the check of the SIM card in the device, in milliseconds; 0-3600000; pass -1 if unknown.
+         */
+        public int checkDuration;
+        /**
+         * Result of the check of the SIM card; one of &quot;bound_ready&quot;, &quot;bound_missing&quot;, &quot;different_subscription&quot;, &quot;no_subscription&quot;, &quot;permission_missing&quot;, &quot;cached_server_state&quot;, &quot;api_error&quot;, &quot;other&quot;; pass an empty string if unknown.
+         */
+        public String reason;
+        /**
+         * Event in the application interface; one of &quot;main_shown&quot;, &quot;verify_shown&quot;, &quot;cleared_auto&quot;, &quot;cleared_tap&quot;, &quot;stuck&quot;; pass an empty string if unknown.
+         */
+        public String interfaceEvent;
+        /**
+         * Identifier of the subscription of the SIM card bound to the session as known to the application; 0 if unknown.
+         */
+        public int localBoundSubscriptionId;
+        /**
+         * Type of entering of the code for SIM card binding; one of &quot;auto&quot;, &quot;manual&quot;, &quot;none&quot;; pass an empty string if unknown.
+         */
+        public String codeEntryType;
+        /**
+         * Result of SMS Retriever API usage; one of &quot;received&quot;, &quot;timeout&quot;, &quot;not_started&quot;, &quot;error&quot;; pass an empty string if unknown.
+         */
+        public String smsRetrieverResult;
+        /**
+         * Status of an SMS Retriever API error; up to 32 characters; pass an empty string if unknown.
+         */
+        public String smsRetrieverError;
+        /**
+         * Age of the state of SIM card binding cached by the application, in seconds; 0-31536000; pass -1 if unknown.
+         */
+        public int cachedStateAge;
+        /**
+         * Result of the last request to the server; one of &quot;ok&quot;, &quot;restricted&quot;, or &quot;error:&lt;CODE&gt;&quot;; up to 40 characters; pass an empty string if unknown.
+         */
+        public String lastServerOutcome;
+        /**
+         * True, if the SIM card was present in the device according to the check.
+         */
+        public boolean isSimPresent;
+        /**
+         * True, if the SIM card was changed according to the check.
+         */
+        public boolean isSimChanged;
+        /**
+         * Information about the SIM card in the device; pass null if unknown. The field iosToken must be empty.
+         */
+        public SimInfo simInfo;
+
+        /**
+         * Describes a diagnostic event for SIM card binding.
+         */
+        public SimBindingDiagnosticEvent() {
+        }
+
+        /**
+         * Describes a diagnostic event for SIM card binding.
+         *
+         * @param id Unique identifier of the event; exactly 16 lowercase hexadecimal characters. The identifier must be kept the same when the event is sent again.
+         * @param correlationId Identifier of a group of related events in the same format as the identifier of the event; pass an empty string if none.
+         * @param trigger Reason for the event; one of &quot;foreground&quot;, &quot;resume&quot;, &quot;subscription_changed&quot;, &quot;background&quot;, &quot;bind&quot;, &quot;recovery&quot;, &quot;login&quot;, &quot;logout&quot;.
+         * @param networkType Type of the network used by the device; one of &quot;wifi&quot;, &quot;cellular&quot;, &quot;offline&quot;, &quot;other&quot;.
+         * @param date Point in time (Unix timestamp) when the event happened according to the device clock.
+         * @param subscriptions Current subscriptions of SIM cards in the device; up to 8. Pass an empty list if unknown.
+         * @param activeSubscriptionCount Number of active subscriptions of SIM cards in the device; 0-8; pass -1 if unknown. Must be non-negative if subscriptions are unknown.
+         * @param backgroundDuration The duration of the application being in the background, in seconds; 0-31536000; pass -1 if unknown.
+         * @param checkDuration The duration of the check of the SIM card in the device, in milliseconds; 0-3600000; pass -1 if unknown.
+         * @param reason Result of the check of the SIM card; one of &quot;bound_ready&quot;, &quot;bound_missing&quot;, &quot;different_subscription&quot;, &quot;no_subscription&quot;, &quot;permission_missing&quot;, &quot;cached_server_state&quot;, &quot;api_error&quot;, &quot;other&quot;; pass an empty string if unknown.
+         * @param interfaceEvent Event in the application interface; one of &quot;main_shown&quot;, &quot;verify_shown&quot;, &quot;cleared_auto&quot;, &quot;cleared_tap&quot;, &quot;stuck&quot;; pass an empty string if unknown.
+         * @param localBoundSubscriptionId Identifier of the subscription of the SIM card bound to the session as known to the application; 0 if unknown.
+         * @param codeEntryType Type of entering of the code for SIM card binding; one of &quot;auto&quot;, &quot;manual&quot;, &quot;none&quot;; pass an empty string if unknown.
+         * @param smsRetrieverResult Result of SMS Retriever API usage; one of &quot;received&quot;, &quot;timeout&quot;, &quot;not_started&quot;, &quot;error&quot;; pass an empty string if unknown.
+         * @param smsRetrieverError Status of an SMS Retriever API error; up to 32 characters; pass an empty string if unknown.
+         * @param cachedStateAge Age of the state of SIM card binding cached by the application, in seconds; 0-31536000; pass -1 if unknown.
+         * @param lastServerOutcome Result of the last request to the server; one of &quot;ok&quot;, &quot;restricted&quot;, or &quot;error:&lt;CODE&gt;&quot;; up to 40 characters; pass an empty string if unknown.
+         * @param isSimPresent True, if the SIM card was present in the device according to the check.
+         * @param isSimChanged True, if the SIM card was changed according to the check.
+         * @param simInfo Information about the SIM card in the device; pass null if unknown. The field iosToken must be empty.
+         */
+        public SimBindingDiagnosticEvent(String id, String correlationId, String trigger, String networkType, int date, SimBindingDiagnosticSubscription[] subscriptions, int activeSubscriptionCount, int backgroundDuration, int checkDuration, String reason, String interfaceEvent, int localBoundSubscriptionId, String codeEntryType, String smsRetrieverResult, String smsRetrieverError, int cachedStateAge, String lastServerOutcome, boolean isSimPresent, boolean isSimChanged, SimInfo simInfo) {
+            this.id = id;
+            this.correlationId = correlationId;
+            this.trigger = trigger;
+            this.networkType = networkType;
+            this.date = date;
+            this.subscriptions = subscriptions;
+            this.activeSubscriptionCount = activeSubscriptionCount;
+            this.backgroundDuration = backgroundDuration;
+            this.checkDuration = checkDuration;
+            this.reason = reason;
+            this.interfaceEvent = interfaceEvent;
+            this.localBoundSubscriptionId = localBoundSubscriptionId;
+            this.codeEntryType = codeEntryType;
+            this.smsRetrieverResult = smsRetrieverResult;
+            this.smsRetrieverError = smsRetrieverError;
+            this.cachedStateAge = cachedStateAge;
+            this.lastServerOutcome = lastServerOutcome;
+            this.isSimPresent = isSimPresent;
+            this.isSimChanged = isSimChanged;
+            this.simInfo = simInfo;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 806013270;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Describes a subscription of a SIM card in the device for a diagnostic event.
+     */
+    public static class SimBindingDiagnosticSubscription extends Object {
+        /**
+         * Identifier of the subscription.
+         */
+        public int subscriptionId;
+        /**
+         * 0-based index of the SIM card slot; 0-7; pass -1 if unknown.
+         */
+        public int slotIndex;
+        /**
+         * State of the SIM card as returned by the system API; pass -1 if unknown.
+         */
+        public int simState;
+        /**
+         * Mobile country code and mobile network code of the home network of the SIM card; 5-6 digits; pass an empty string if unknown.
+         */
+        public String homeMobileNetworkCode;
+
+        /**
+         * Describes a subscription of a SIM card in the device for a diagnostic event.
+         */
+        public SimBindingDiagnosticSubscription() {
+        }
+
+        /**
+         * Describes a subscription of a SIM card in the device for a diagnostic event.
+         *
+         * @param subscriptionId Identifier of the subscription.
+         * @param slotIndex 0-based index of the SIM card slot; 0-7; pass -1 if unknown.
+         * @param simState State of the SIM card as returned by the system API; pass -1 if unknown.
+         * @param homeMobileNetworkCode Mobile country code and mobile network code of the home network of the SIM card; 5-6 digits; pass an empty string if unknown.
+         */
+        public SimBindingDiagnosticSubscription(int subscriptionId, int slotIndex, int simState, String homeMobileNetworkCode) {
+            this.subscriptionId = subscriptionId;
+            this.slotIndex = slotIndex;
+            this.simState = simState;
+            this.homeMobileNetworkCode = homeMobileNetworkCode;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 842931744;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Describes the state of binding of the SIM card with the phone number of the account to a session.
+     */
+    public static class SimBindingState extends Object {
+        /**
+         * True, if binding of the SIM card is required for the account. If false, then the interface for SIM card binding must not be shown.
+         */
+        public boolean isRequired;
+        /**
+         * True, if the SIM card is bound to a session of the account.
+         */
+        public boolean isBound;
+        /**
+         * True, if the SIM card is bound to the current session. Other sessions of the account follow the state of the primary session.
+         */
+        public boolean isCurrentSessionPrimary;
+        /**
+         * True, if the bound SIM card couldn't be identified unambiguously or was bound using a weak proof.
+         */
+        public boolean isWeak;
+        /**
+         * Point in time (Unix timestamp) until which the current verification of the SIM card is valid; 0 if unknown.
+         */
+        public int expirationDate;
+        /**
+         * True, if the session can't be used until the SIM card is verified in the primary session. Most requests will be postponed until the restriction is lifted. The app must show a screen asking to verify the SIM card on the primary device.
+         */
+        public boolean isRestricted;
+
+        /**
+         * Describes the state of binding of the SIM card with the phone number of the account to a session.
+         */
+        public SimBindingState() {
+        }
+
+        /**
+         * Describes the state of binding of the SIM card with the phone number of the account to a session.
+         *
+         * @param isRequired True, if binding of the SIM card is required for the account. If false, then the interface for SIM card binding must not be shown.
+         * @param isBound True, if the SIM card is bound to a session of the account.
+         * @param isCurrentSessionPrimary True, if the SIM card is bound to the current session. Other sessions of the account follow the state of the primary session.
+         * @param isWeak True, if the bound SIM card couldn't be identified unambiguously or was bound using a weak proof.
+         * @param expirationDate Point in time (Unix timestamp) until which the current verification of the SIM card is valid; 0 if unknown.
+         * @param isRestricted True, if the session can't be used until the SIM card is verified in the primary session. Most requests will be postponed until the restriction is lifted. The app must show a screen asking to verify the SIM card on the primary device.
+         */
+        public SimBindingState(boolean isRequired, boolean isBound, boolean isCurrentSessionPrimary, boolean isWeak, int expirationDate, boolean isRestricted) {
+            this.isRequired = isRequired;
+            this.isBound = isBound;
+            this.isCurrentSessionPrimary = isCurrentSessionPrimary;
+            this.isWeak = isWeak;
+            this.expirationDate = expirationDate;
+            this.isRestricted = isRestricted;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 402748303;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Contains information about the SIM card in the device.
+     */
+    public static class SimInfo extends Object {
+        /**
+         * Identifier of the subscription of the SIM card on Android; 0 if unknown. The identifier changes when the SIM card is replaced.
+         */
+        public int subscriptionId;
+        /**
+         * True, if the subscription of the SIM card couldn't be identified unambiguously, for example, because there are multiple SIM cards in the device.
+         */
+        public boolean isAmbiguous;
+        /**
+         * Name of the carrier of the SIM card; may be empty if unknown.
+         */
+        public String carrier;
+        /**
+         * Token received from the system API for verification of the SIM card on iOS; may be empty if unknown.
+         */
+        public String iosToken;
+
+        /**
+         * Contains information about the SIM card in the device.
+         */
+        public SimInfo() {
+        }
+
+        /**
+         * Contains information about the SIM card in the device.
+         *
+         * @param subscriptionId Identifier of the subscription of the SIM card on Android; 0 if unknown. The identifier changes when the SIM card is replaced.
+         * @param isAmbiguous True, if the subscription of the SIM card couldn't be identified unambiguously, for example, because there are multiple SIM cards in the device.
+         * @param carrier Name of the carrier of the SIM card; may be empty if unknown.
+         * @param iosToken Token received from the system API for verification of the SIM card on iOS; may be empty if unknown.
+         */
+        public SimInfo(int subscriptionId, boolean isAmbiguous, String carrier, String iosToken) {
+            this.subscriptionId = subscriptionId;
+            this.isAmbiguous = isAmbiguous;
+            this.carrier = carrier;
+            this.iosToken = iosToken;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1818963294;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Contains a list of probable languages of speech.
      */
     public static class SpeechRecognitionLanguages extends Object {
@@ -81539,6 +82097,10 @@ public class TdApi {
          * The file with the model for voice activity detection; may be null if none.
          */
         @Nullable public Document voiceActivityDetectionModel;
+        /**
+         * The file with the model for splitting of recognized text into paragraphs; may be null if none.
+         */
+        @Nullable public Document paragraphSplittingModel;
 
         /**
          * Contains models for on-device speech recognition.
@@ -81552,17 +82114,19 @@ public class TdApi {
          * @param models The list of models for speech recognition.
          * @param languageDetectionModel The file with the model for speech language detection; may be null if none.
          * @param voiceActivityDetectionModel The file with the model for voice activity detection; may be null if none.
+         * @param paragraphSplittingModel The file with the model for splitting of recognized text into paragraphs; may be null if none.
          */
-        public SpeechRecognitionModels(SpeechRecognitionModel[] models, Document languageDetectionModel, Document voiceActivityDetectionModel) {
+        public SpeechRecognitionModels(SpeechRecognitionModel[] models, Document languageDetectionModel, Document voiceActivityDetectionModel, Document paragraphSplittingModel) {
             this.models = models;
             this.languageDetectionModel = languageDetectionModel;
             this.voiceActivityDetectionModel = voiceActivityDetectionModel;
+            this.paragraphSplittingModel = paragraphSplittingModel;
         }
 
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = 800651235;
+        public static final int CONSTRUCTOR = 1586021750;
 
         /**
          * @return this.CONSTRUCTOR
@@ -83259,7 +83823,7 @@ public class TdApi {
         /**
          * Bot-provided payload.
          */
-        public String payload;
+        public byte[] payload;
         /**
          * Information about the affiliate that received commission from the transaction; may be null if none.
          */
@@ -83279,7 +83843,7 @@ public class TdApi {
          * @param payload Bot-provided payload.
          * @param affiliate Information about the affiliate that received commission from the transaction; may be null if none.
          */
-        public StarTransactionTypeBotPaidMediaSale(long userId, PaidMedia[] media, String payload, AffiliateInfo affiliate) {
+        public StarTransactionTypeBotPaidMediaSale(long userId, PaidMedia[] media, byte[] payload, AffiliateInfo affiliate) {
             this.userId = userId;
             this.media = media;
             this.payload = payload;
@@ -83289,7 +83853,7 @@ public class TdApi {
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = -1034408372;
+        public static final int CONSTRUCTOR = -63493033;
 
         /**
          * @return this.CONSTRUCTOR
@@ -95629,6 +96193,18 @@ public class TdApi {
          * Point in time (Unix timestamp) when the current staking round ends.
          */
         public int roundCloseDate;
+        /**
+         * Expected profit from the current staking position in a day at the current rate, in the smallest units of TON Grams; -1 if unknown.
+         */
+        public long expectedDailyProfitAmount;
+        /**
+         * Expected profit from the current staking position in 30 days at the current rate, in the smallest units of TON Grams; -1 if unknown.
+         */
+        public long expectedMonthlyProfitAmount;
+        /**
+         * Total profit received from staking for all time, including the current position and the pending amount, in the smallest units of TON Grams; -1 if unknown.
+         */
+        public long totalProfitAmount;
 
         /**
          * Contains information about staking of TON Grams from the TON wallet of the current user.
@@ -95646,8 +96222,11 @@ public class TdApi {
          * @param availableAmount The part of stakedAmount that can be withdrawn immediately, in the smallest units of TON Grams.
          * @param pendingAmount The amount that will be automatically received after the end of the current staking round, in the smallest units of TON Grams.
          * @param roundCloseDate Point in time (Unix timestamp) when the current staking round ends.
+         * @param expectedDailyProfitAmount Expected profit from the current staking position in a day at the current rate, in the smallest units of TON Grams; -1 if unknown.
+         * @param expectedMonthlyProfitAmount Expected profit from the current staking position in 30 days at the current rate, in the smallest units of TON Grams; -1 if unknown.
+         * @param totalProfitAmount Total profit received from staking for all time, including the current position and the pending amount, in the smallest units of TON Grams; -1 if unknown.
          */
-        public TonWalletStakingInfo(boolean isHalted, boolean areDepositsClosed, double annualRate, long stakedAmount, long availableAmount, long pendingAmount, int roundCloseDate) {
+        public TonWalletStakingInfo(boolean isHalted, boolean areDepositsClosed, double annualRate, long stakedAmount, long availableAmount, long pendingAmount, int roundCloseDate, long expectedDailyProfitAmount, long expectedMonthlyProfitAmount, long totalProfitAmount) {
             this.isHalted = isHalted;
             this.areDepositsClosed = areDepositsClosed;
             this.annualRate = annualRate;
@@ -95655,12 +96234,15 @@ public class TdApi {
             this.availableAmount = availableAmount;
             this.pendingAmount = pendingAmount;
             this.roundCloseDate = roundCloseDate;
+            this.expectedDailyProfitAmount = expectedDailyProfitAmount;
+            this.expectedMonthlyProfitAmount = expectedMonthlyProfitAmount;
+            this.totalProfitAmount = totalProfitAmount;
         }
 
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = 1634118606;
+        public static final int CONSTRUCTOR = -202623559;
 
         /**
          * @return this.CONSTRUCTOR
@@ -97634,6 +98216,7 @@ public class TdApi {
             UpdateChatHasWelcomeMessages.CONSTRUCTOR,
             UpdateChatFolders.CONSTRUCTOR,
             UpdateNewsfeedReadPosition.CONSTRUCTOR,
+            UpdateNewsfeedSettings.CONSTRUCTOR,
             UpdateChatOnlineMemberCount.CONSTRUCTOR,
             UpdateSavedMessagesTopic.CONSTRUCTOR,
             UpdateSavedMessagesTopicCount.CONSTRUCTOR,
@@ -97725,6 +98308,7 @@ public class TdApi {
             UpdateAgeVerificationParameters.CONSTRUCTOR,
             UpdateTermsOfService.CONSTRUCTOR,
             UpdateUnconfirmedSession.CONSTRUCTOR,
+            UpdateSimBindingState.CONSTRUCTOR,
             UpdateAttachmentMenuBots.CONSTRUCTOR,
             UpdateWebAppMessageSent.CONSTRUCTOR,
             UpdateActiveEmojiReactions.CONSTRUCTOR,
@@ -100381,10 +100965,6 @@ public class TdApi {
      */
     public static class UpdateNewsfeedReadPosition extends Update {
         /**
-         * Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels.
-         */
-        public int chatFolderId;
-        /**
          * The new position of the last read message.
          */
         public NewsfeedPosition readPosition;
@@ -100398,18 +100978,54 @@ public class TdApi {
         /**
          * The position of the last read message in the newsfeed has changed.
          *
-         * @param chatFolderId Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels.
          * @param readPosition The new position of the last read message.
          */
-        public UpdateNewsfeedReadPosition(int chatFolderId, NewsfeedPosition readPosition) {
-            this.chatFolderId = chatFolderId;
+        public UpdateNewsfeedReadPosition(NewsfeedPosition readPosition) {
             this.readPosition = readPosition;
         }
 
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = 977951948;
+        public static final int CONSTRUCTOR = 298312771;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Settings of the newsfeed have changed.
+     */
+    public static class UpdateNewsfeedSettings extends Update {
+        /**
+         * The new settings.
+         */
+        public NewsfeedSettings settings;
+
+        /**
+         * Settings of the newsfeed have changed.
+         */
+        public UpdateNewsfeedSettings() {
+        }
+
+        /**
+         * Settings of the newsfeed have changed.
+         *
+         * @param settings The new settings.
+         */
+        public UpdateNewsfeedSettings(NewsfeedSettings settings) {
+            this.settings = settings;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -1401466686;
 
         /**
          * @return this.CONSTRUCTOR
@@ -104491,6 +105107,44 @@ public class TdApi {
     }
 
     /**
+     * The state of binding of the SIM card to a session has changed.
+     */
+    public static class UpdateSimBindingState extends Update {
+        /**
+         * The new state.
+         */
+        public SimBindingState state;
+
+        /**
+         * The state of binding of the SIM card to a session has changed.
+         */
+        public UpdateSimBindingState() {
+        }
+
+        /**
+         * The state of binding of the SIM card to a session has changed.
+         *
+         * @param state The new state.
+         */
+        public UpdateSimBindingState(SimBindingState state) {
+            this.state = state;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 725431117;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * The list of bots added to the attachment or side menu has changed.
      */
     public static class UpdateAttachmentMenuBots extends Update {
@@ -106547,7 +107201,7 @@ public class TdApi {
         /**
          * Invoice payload.
          */
-        public String invoicePayload;
+        public byte[] invoicePayload;
         /**
          * User shipping address.
          */
@@ -106567,7 +107221,7 @@ public class TdApi {
          * @param invoicePayload Invoice payload.
          * @param shippingAddress User shipping address.
          */
-        public UpdateNewShippingQuery(long id, long senderUserId, String invoicePayload, Address shippingAddress) {
+        public UpdateNewShippingQuery(long id, long senderUserId, byte[] invoicePayload, Address shippingAddress) {
             this.id = id;
             this.senderUserId = senderUserId;
             this.invoicePayload = invoicePayload;
@@ -106577,7 +107231,7 @@ public class TdApi {
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = 693651058;
+        public static final int CONSTRUCTOR = -382335431;
 
         /**
          * @return this.CONSTRUCTOR
@@ -120588,7 +121242,7 @@ public class TdApi {
      */
     public static class CreateRichMessageWithAi extends Function<RichMessage> {
         /**
-         * Prompt that will be used to create the message; 0-getOption(&quot;text_composition_style_prompt_length_max&quot;) characters.
+         * Prompt that will be used to create the message; 1-getOption(&quot;text_composition_style_prompt_length_max&quot;) characters.
          */
         public String prompt;
         /**
@@ -120613,7 +121267,7 @@ public class TdApi {
          *
          * <p> Returns {@link RichMessage RichMessage} </p>
          *
-         * @param prompt Prompt that will be used to create the message; 0-getOption(&quot;text_composition_style_prompt_length_max&quot;) characters.
+         * @param prompt Prompt that will be used to create the message; 1-getOption(&quot;text_composition_style_prompt_length_max&quot;) characters.
          * @param languageCode Pass a language code in which the text will be created.
          * @param addEmojis Pass true to add emoji to the text.
          */
@@ -137959,15 +138613,11 @@ public class TdApi {
     }
 
     /**
-     * Returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+     * Returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from the channels chosen in newsfeedSettings, including the channels hidden from chat lists. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
      *
      * <p> Returns {@link Messages Messages} </p>
      */
     public static class GetNewsfeed extends Function<Messages> {
-        /**
-         * Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels.
-         */
-        public int chatFolderId;
         /**
          * Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if fromReadPosition is true.
          */
@@ -137986,7 +138636,7 @@ public class TdApi {
         public int limit;
 
         /**
-         * Default constructor for a function, which returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+         * Default constructor for a function, which returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from the channels chosen in newsfeedSettings, including the channels hidden from chat lists. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
          *
          * <p> Returns {@link Messages Messages} </p>
          */
@@ -137994,18 +138644,16 @@ public class TdApi {
         }
 
         /**
-         * Creates a function, which returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
+         * Creates a function, which returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from the channels chosen in newsfeedSettings, including the channels hidden from chat lists. Can be used only if getOption(&quot;is_newsfeed_available&quot;). If getOption(&quot;need_premium_for_newsfeed&quot;), then the method can be used only by Telegram Premium users.
          *
          * <p> Returns {@link Messages Messages} </p>
          *
-         * @param chatFolderId Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels.
          * @param fromPosition Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if fromReadPosition is true.
          * @param fromReadPosition Pass true to get results starting from the position of the last read message.
          * @param offset Specify 0 to get results from exactly the specified position or a negative number from -99 to -1 to get additionally -offset newer messages.
          * @param limit The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by the server and can be smaller than the specified limit.
          */
-        public GetNewsfeed(int chatFolderId, NewsfeedPosition fromPosition, boolean fromReadPosition, int offset, int limit) {
-            this.chatFolderId = chatFolderId;
+        public GetNewsfeed(NewsfeedPosition fromPosition, boolean fromReadPosition, int offset, int limit) {
             this.fromPosition = fromPosition;
             this.fromReadPosition = fromReadPosition;
             this.offset = offset;
@@ -138015,7 +138663,63 @@ public class TdApi {
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = -998050436;
+        public static final int CONSTRUCTOR = -187892406;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Returns the list of channel chats hidden from the recommended newsfeed in reverse chronological order of their hiding.
+     *
+     * <p> Returns {@link NewsfeedHiddenChats NewsfeedHiddenChats} </p>
+     */
+    public static class GetNewsfeedHiddenChats extends Function<NewsfeedHiddenChats> {
+        /**
+         * Query to search for in titles and usernames of the chats; pass an empty string to return all hidden chats.
+         */
+        public String query;
+        /**
+         * Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+         */
+        public String offset;
+        /**
+         * The maximum number of chats to be returned; up to 100.
+         */
+        public int limit;
+
+        /**
+         * Default constructor for a function, which returns the list of channel chats hidden from the recommended newsfeed in reverse chronological order of their hiding.
+         *
+         * <p> Returns {@link NewsfeedHiddenChats NewsfeedHiddenChats} </p>
+         */
+        public GetNewsfeedHiddenChats() {
+        }
+
+        /**
+         * Creates a function, which returns the list of channel chats hidden from the recommended newsfeed in reverse chronological order of their hiding.
+         *
+         * <p> Returns {@link NewsfeedHiddenChats NewsfeedHiddenChats} </p>
+         *
+         * @param query Query to search for in titles and usernames of the chats; pass an empty string to return all hidden chats.
+         * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+         * @param limit The maximum number of chats to be returned; up to 100.
+         */
+        public GetNewsfeedHiddenChats(String query, String offset, int limit) {
+            this.query = query;
+            this.offset = offset;
+            this.limit = limit;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -1558009511;
 
         /**
          * @return this.CONSTRUCTOR
@@ -140994,7 +141698,7 @@ public class TdApi {
     }
 
     /**
-     * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
+     * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection and for splitting of recognized text into paragraphs. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
      *
      * <p> Returns {@link SpeechRecognitionModels SpeechRecognitionModels} </p>
      */
@@ -141005,7 +141709,7 @@ public class TdApi {
         public int version;
 
         /**
-         * Default constructor for a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
+         * Default constructor for a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection and for splitting of recognized text into paragraphs. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
          *
          * <p> Returns {@link SpeechRecognitionModels SpeechRecognitionModels} </p>
          */
@@ -141013,7 +141717,7 @@ public class TdApi {
         }
 
         /**
-         * Creates a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
+         * Creates a function, which returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection and for splitting of recognized text into paragraphs. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can_recognize_speech&quot;) is true.
          *
          * <p> Returns {@link SpeechRecognitionModels SpeechRecognitionModels} </p>
          *
@@ -148451,10 +149155,6 @@ public class TdApi {
      */
     public static class ReadNewsfeed extends Function<Ok> {
         /**
-         * Identifier of the chat folder whose newsfeed is read; pass 0 to read the newsfeed of all joined channels.
-         */
-        public int chatFolderId;
-        /**
          * Position of the last read message in the newsfeed.
          */
         public NewsfeedPosition position;
@@ -148472,18 +149172,16 @@ public class TdApi {
          *
          * <p> Returns {@link Ok Ok} </p>
          *
-         * @param chatFolderId Identifier of the chat folder whose newsfeed is read; pass 0 to read the newsfeed of all joined channels.
          * @param position Position of the last read message in the newsfeed.
          */
-        public ReadNewsfeed(int chatFolderId, NewsfeedPosition position) {
-            this.chatFolderId = chatFolderId;
+        public ReadNewsfeed(NewsfeedPosition position) {
             this.position = position;
         }
 
         /**
          * Identifier uniquely determining type of the object.
          */
-        public static final int CONSTRUCTOR = -1499504799;
+        public static final int CONSTRUCTOR = 1745429793;
 
         /**
          * @return this.CONSTRUCTOR
@@ -151551,6 +152249,50 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = -895175341;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Reports diagnostic events for SIM card binding; for official mobile applications only.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class ReportSimBindingDiagnostics extends Function<Ok> {
+        /**
+         * The events to report in the order they happened; 1-20 events.
+         */
+        public SimBindingDiagnosticEvent[] events;
+
+        /**
+         * Default constructor for a function, which reports diagnostic events for SIM card binding; for official mobile applications only.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public ReportSimBindingDiagnostics() {
+        }
+
+        /**
+         * Creates a function, which reports diagnostic events for SIM card binding; for official mobile applications only.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param events The events to report in the order they happened; 1-20 events.
+         */
+        public ReportSimBindingDiagnostics(SimBindingDiagnosticEvent[] events) {
+            this.events = events;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -620658438;
 
         /**
          * @return this.CONSTRUCTOR
@@ -156168,7 +156910,7 @@ public class TdApi {
          */
         public long chatId;
         /**
-         * Identifier of the message; pass 0 for newsfeedActionHideChat and newsfeedActionOpenChat if the action isn't related to a message.
+         * Identifier of the message; pass 0 for newsfeedActionOpenChat if the action isn't related to a message.
          */
         public long messageId;
         /**
@@ -156202,7 +156944,7 @@ public class TdApi {
          * <p> Returns {@link Ok Ok} </p>
          *
          * @param chatId Identifier of the channel chat.
-         * @param messageId Identifier of the message; pass 0 for newsfeedActionHideChat and newsfeedActionOpenChat if the action isn't related to a message.
+         * @param messageId Identifier of the message; pass 0 for newsfeedActionOpenChat if the action isn't related to a message.
          * @param action The action.
          * @param durationMs Duration of the action, in milliseconds; for example, the time before returning to the app after a link was opened or the duration of media viewing; 0 if unknown.
          * @param source Source of the action; pass null if unknown.
@@ -162166,6 +162908,100 @@ public class TdApi {
     }
 
     /**
+     * Changes whether a channel chat is hidden from the recommended newsfeed, including search results. The newsfeed returned by getNewsfeed isn't affected.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class SetNewsfeedChatIsHidden extends Function<Ok> {
+        /**
+         * Chat identifier of the channel.
+         */
+        public long chatId;
+        /**
+         * Pass true to hide the chat; pass false to unhide the chat. Messages from an unhidden chat may not appear in the recommended newsfeed immediately. There can be up to 1000 hidden chats.
+         */
+        public boolean isHidden;
+
+        /**
+         * Default constructor for a function, which changes whether a channel chat is hidden from the recommended newsfeed, including search results. The newsfeed returned by getNewsfeed isn't affected.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public SetNewsfeedChatIsHidden() {
+        }
+
+        /**
+         * Creates a function, which changes whether a channel chat is hidden from the recommended newsfeed, including search results. The newsfeed returned by getNewsfeed isn't affected.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param chatId Chat identifier of the channel.
+         * @param isHidden Pass true to hide the chat; pass false to unhide the chat. Messages from an unhidden chat may not appear in the recommended newsfeed immediately. There can be up to 1000 hidden chats.
+         */
+        public SetNewsfeedChatIsHidden(long chatId, boolean isHidden) {
+            this.chatId = chatId;
+            this.isHidden = isHidden;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -1421459388;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Changes whether messages in the newsfeed are shown in an expanded view with larger media.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class SetNewsfeedExpandedView extends Function<Ok> {
+        /**
+         * Pass true to show messages in the expanded view.
+         */
+        public boolean useExpandedView;
+
+        /**
+         * Default constructor for a function, which changes whether messages in the newsfeed are shown in an expanded view with larger media.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public SetNewsfeedExpandedView() {
+        }
+
+        /**
+         * Creates a function, which changes whether messages in the newsfeed are shown in an expanded view with larger media.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param useExpandedView Pass true to show messages in the expanded view.
+         */
+        public SetNewsfeedExpandedView(boolean useExpandedView) {
+            this.useExpandedView = useExpandedView;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 24633084;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
      * Changes the list of interest categories chosen by the current user, which are used to recommend messages for the newsfeed.
      *
      * <p> Returns {@link Ok Ok} </p>
@@ -162255,6 +163091,100 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = -178688437;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Changes the newsfeed tab selected by the user. Must be called only if the user explicitly selected the tab.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class SetNewsfeedRecommendedTabSelected extends Function<Ok> {
+        /**
+         * Pass true if the recommended newsfeed was selected; pass false if the newsfeed returned by getNewsfeed was selected.
+         */
+        public boolean isSelected;
+
+        /**
+         * Default constructor for a function, which changes the newsfeed tab selected by the user. Must be called only if the user explicitly selected the tab.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public SetNewsfeedRecommendedTabSelected() {
+        }
+
+        /**
+         * Creates a function, which changes the newsfeed tab selected by the user. Must be called only if the user explicitly selected the tab.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param isSelected Pass true if the recommended newsfeed was selected; pass false if the newsfeed returned by getNewsfeed was selected.
+         */
+        public SetNewsfeedRecommendedTabSelected(boolean isSelected) {
+            this.isSelected = isSelected;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -2079937387;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Changes the channels, messages from which are returned by getNewsfeed.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class SetNewsfeedSources extends Function<Ok> {
+        /**
+         * Pass true to exclude messages from archived channels.
+         */
+        public boolean excludeArchivedChats;
+        /**
+         * Identifiers of chat folders, messages from channels of which must be returned; pass an empty list to return messages from all joined channels.
+         */
+        public int[] chatFolderIds;
+
+        /**
+         * Default constructor for a function, which changes the channels, messages from which are returned by getNewsfeed.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public SetNewsfeedSources() {
+        }
+
+        /**
+         * Creates a function, which changes the channels, messages from which are returned by getNewsfeed.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param excludeArchivedChats Pass true to exclude messages from archived channels.
+         * @param chatFolderIds Identifiers of chat folders, messages from channels of which must be returned; pass an empty list to return messages from all joined channels.
+         */
+        public SetNewsfeedSources(boolean excludeArchivedChats, int[] chatFolderIds) {
+            this.excludeArchivedChats = excludeArchivedChats;
+            this.chatFolderIds = chatFolderIds;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = 1206967945;
 
         /**
          * @return this.CONSTRUCTOR
@@ -163161,6 +164091,56 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = 493913782;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Changes settings of automatic translation of messages in the recommended newsfeed.
+     *
+     * <p> Returns {@link Ok Ok} </p>
+     */
+    public static class SetRecommendedNewsfeedTranslationSettings extends Function<Ok> {
+        /**
+         * Language code of the language to which messages must be translated automatically; pass an empty string to disable automatic translation.
+         */
+        public String languageCode;
+        /**
+         * Language codes of languages, messages in which must not be translated automatically; replaces the previous list.
+         */
+        public String[] doNotTranslateLanguageCodes;
+
+        /**
+         * Default constructor for a function, which changes settings of automatic translation of messages in the recommended newsfeed.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         */
+        public SetRecommendedNewsfeedTranslationSettings() {
+        }
+
+        /**
+         * Creates a function, which changes settings of automatic translation of messages in the recommended newsfeed.
+         *
+         * <p> Returns {@link Ok Ok} </p>
+         *
+         * @param languageCode Language code of the language to which messages must be translated automatically; pass an empty string to disable automatic translation.
+         * @param doNotTranslateLanguageCodes Language codes of languages, messages in which must not be translated automatically; replaces the previous list.
+         */
+        public SetRecommendedNewsfeedTranslationSettings(String languageCode, String[] doNotTranslateLanguageCodes) {
+            this.languageCode = languageCode;
+            this.doNotTranslateLanguageCodes = doNotTranslateLanguageCodes;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -872283510;
 
         /**
          * @return this.CONSTRUCTOR
@@ -168802,6 +169782,56 @@ public class TdApi {
          * Identifier uniquely determining type of the object.
          */
         public static final int CONSTRUCTOR = -1995371403;
+
+        /**
+         * @return this.CONSTRUCTOR
+         */
+        @Override
+        public int getConstructor() {
+            return CONSTRUCTOR;
+        }
+    }
+
+    /**
+     * Extracts texts or captions of the given messages from channel chats and translates them to the given language. Returns translated texts in the same order; an empty text is returned for unavailable messages and messages without text. Use the method to translate messages from the recommended newsfeed.
+     *
+     * <p> Returns {@link FormattedTexts FormattedTexts} </p>
+     */
+    public static class TranslateNewsfeedMessages extends Function<FormattedTexts> {
+        /**
+         * Identifiers of the messages to translate; up to 20 messages with up to 32000 characters in total. The messages can belong to different chats.
+         */
+        public MessageFullId[] messageFullIds;
+        /**
+         * Language code of the language to which the messages are translated. See translateText.toLanguageCode for the list of supported values.
+         */
+        public String toLanguageCode;
+
+        /**
+         * Default constructor for a function, which extracts texts or captions of the given messages from channel chats and translates them to the given language. Returns translated texts in the same order; an empty text is returned for unavailable messages and messages without text. Use the method to translate messages from the recommended newsfeed.
+         *
+         * <p> Returns {@link FormattedTexts FormattedTexts} </p>
+         */
+        public TranslateNewsfeedMessages() {
+        }
+
+        /**
+         * Creates a function, which extracts texts or captions of the given messages from channel chats and translates them to the given language. Returns translated texts in the same order; an empty text is returned for unavailable messages and messages without text. Use the method to translate messages from the recommended newsfeed.
+         *
+         * <p> Returns {@link FormattedTexts FormattedTexts} </p>
+         *
+         * @param messageFullIds Identifiers of the messages to translate; up to 20 messages with up to 32000 characters in total. The messages can belong to different chats.
+         * @param toLanguageCode Language code of the language to which the messages are translated. See translateText.toLanguageCode for the list of supported values.
+         */
+        public TranslateNewsfeedMessages(MessageFullId[] messageFullIds, String toLanguageCode) {
+            this.messageFullIds = messageFullIds;
+            this.toLanguageCode = toLanguageCode;
+        }
+
+        /**
+         * Identifier uniquely determining type of the object.
+         */
+        public static final int CONSTRUCTOR = -659366377;
 
         /**
          * @return this.CONSTRUCTOR
